@@ -123,15 +123,45 @@
             color: white;
         }
 
-        @keyframes fadeIn {
-            from {
-                opacity: 0;
-                transform: translateY(20px);
+        /* Responsive breakpoints */
+        @media (max-width: 480px) {
+            body {
+                padding: 1rem 0.5rem;
+                align-items: flex-start; /* Allow scroll naturally on small screen */
             }
-
-            to {
-                opacity: 1;
-                transform: translateY(0);
+            .dev-card {
+                padding: 1.5rem;
+                border-radius: 20px;
+            }
+            .profile-img {
+                width: 110px;
+                height: 110px;
+                margin-bottom: 1rem;
+            }
+            .dev-name {
+                font-size: 1.5rem;
+            }
+            .dev-role {
+                font-size: 0.9rem;
+                letter-spacing: 1px;
+                margin-bottom: 1rem;
+            }
+            .dev-desc {
+                font-size: 0.85rem;
+                margin-bottom: 1.5rem;
+            }
+            .social-links {
+                margin-bottom: 1.5rem;
+            }
+            .social-btn {
+                width: 38px;
+                height: 38px;
+            }
+            .back-btn {
+                padding: 0.6rem 1.5rem;
+                font-size: 0.9rem;
+                display: inline-block;
+                width: 100%;
             }
         }
     </style>
@@ -140,7 +170,7 @@
 <body>
     <div class="dev-card">
         <div class="profile-img" style="overflow: hidden; padding: 0;">
-            <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?ixlib=rb-4.0.3&fit=crop&w=300&q=80"
+            <img src="../assets/developer.jpg"
                 alt="Budi Prastyo" style="width: 100%; height: 100%; object-fit: cover;">
         </div>
         <h1 class="dev-name">BUDI PRASTYO</h1>
