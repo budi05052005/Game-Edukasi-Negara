@@ -1,0 +1,1595 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Game Benda - Word Quest</title>
+
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Google Fonts - Poppins -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 1rem;
+            overflow-x: hidden;
+        }
+
+        .game-container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        /* Game Header */
+        .game-header {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(20px);
+            border-radius: 20px;
+            padding: 1rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            animation: slideInDown 0.6s ease-out;
+        }
+
+        .header-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .back-btn {
+            background: rgba(255, 255, 255, 0.2);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            color: white;
+            padding: 0.6rem 1rem;
+            border-radius: 15px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            cursor: pointer;
+        }
+
+        .back-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+            color: white;
+        }
+
+        .level-badge {
+            background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+            color: white;
+            padding: 0.6rem 1.2rem;
+            border-radius: 15px;
+            font-weight: 700;
+            font-size: 0.9rem;
+        }
+
+        .header-center {
+            flex-grow: 1;
+            text-align: center;
+        }
+
+        .question-number {
+            color: white;
+            font-size: 1.2rem;
+            font-weight: 700;
+        }
+
+        .header-right {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .stat-box {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 0.5rem 1rem;
+            border-radius: 15px;
+            color: white;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: 600;
+        }
+
+        .stat-box i {
+            color: #FFD700;
+        }
+
+        .lives-display {
+            display: flex;
+            gap: 0.3rem;
+            font-size: 1.5rem;
+        }
+
+        .heart {
+            color: #ff6b6b;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        .heart.lost {
+            color: rgba(255, 255, 255, 0.3);
+            animation: none;
+        }
+
+        /* Game Board */
+        .game-board {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(20px);
+            border-radius: 30px;
+            padding: 2rem;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+            margin-bottom: 1.5rem;
+            animation: fadeIn 0.8s ease-out 0.2s backwards;
+        }
+
+        /* Image & Flag Section */
+        .visual-section {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .flag-display {
+            width: 120px;
+            height: 80px;
+            margin: 0 auto 1rem;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 4rem;
+            animation: bounceIn 0.8s ease-out;
+        }
+
+        .hint-text {
+            color: white;
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        .hint-content {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 1rem;
+            font-style: italic;
+        }
+
+        /* Color Blocks (Huruf Acak) */
+        .letters-section {
+            margin-bottom: 2rem;
+        }
+
+        .section-title {
+            color: white;
+            font-size: 1.3rem;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 1rem;
+        }
+
+        .color-blocks {
+            display: flex;
+            justify-content: center;
+            gap: 0.8rem;
+            flex-wrap: wrap;
+            margin-bottom: 1.5rem;
+        }
+
+        .color-block {
+            width: 70px;
+            height: 70px;
+            border-radius: 15px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 2rem;
+            font-weight: 900;
+            color: white;
+            cursor: pointer;
+            touch-action: manipulation;
+            user-select: none;
+            -webkit-user-select: none;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+            position: relative;
+            animation: popIn 0.5s ease-out backwards;
+        }
+
+        .color-block:hover {
+            transform: translateY(-10px) scale(1.1);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4);
+        }
+
+        .color-block.selected {
+            transform: scale(0.8);
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .color-block.correct {
+            animation: correctShake 0.5s ease;
+        }
+
+        /* Different colors for blocks */
+        .color-block:nth-child(5n+1) {
+            background: linear-gradient(135deg, #FF6B6B, #FF8E53);
+        }
+
+        .color-block:nth-child(5n+2) {
+            background: linear-gradient(135deg, #4ECDC4, #44A08D);
+        }
+
+        .color-block:nth-child(5n+3) {
+            background: linear-gradient(135deg, #F093FB, #F5576C);
+        }
+
+        .color-block:nth-child(5n+4) {
+            background: linear-gradient(135deg, #4FACFE, #00F2FE);
+        }
+
+        .color-block:nth-child(5n+5) {
+            background: linear-gradient(135deg, #FA709A, #FEE140);
+        }
+
+        /* Answer Area */
+        .answer-section {
+            margin-bottom: 2rem;
+        }
+
+        .answer-boxes {
+            display: flex;
+            justify-content: center;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            margin-bottom: 1.5rem;
+        }
+
+        .answer-box {
+            width: 60px;
+            height: 70px;
+            background: rgba(255, 255, 255, 0.3);
+            border: 3px dashed rgba(255, 255, 255, 0.5);
+            border-radius: 12px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 2rem;
+            font-weight: 900;
+            color: white;
+            position: relative;
+            touch-action: manipulation;
+            user-select: none;
+            -webkit-user-select: none;
+            transition: all 0.3s ease;
+        }
+
+        .answer-box.filled {
+            background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+            border: 3px solid white;
+            box-shadow: 0 5px 15px rgba(67, 233, 123, 0.4);
+        }
+
+        .answer-box .remove-btn {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            width: 24px;
+            height: 24px;
+            background: #ff6b6b;
+            border-radius: 50%;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            font-size: 0.8rem;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .answer-box.filled:hover .remove-btn {
+            display: flex;
+        }
+
+        /* Action Buttons */
+        .action-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .btn-game {
+            padding: 0.8rem 2rem;
+            border-radius: 20px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .btn-game:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+        }
+
+        .btn-submit {
+            background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+            color: white;
+        }
+
+        .btn-clear {
+            background: linear-gradient(135deg, #ff6b6b 0%, #ee5a6f 100%);
+            color: white;
+        }
+
+        .btn-hint {
+            background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+            color: white;
+        }
+
+        /* Modal Styles */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .modal-overlay.show {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 30px;
+            padding: 3rem;
+            max-width: 500px;
+            width: 90%;
+            text-align: center;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+            animation: bounceIn 0.5s ease-out;
+        }
+
+        .modal-icon {
+            font-size: 5rem;
+            margin-bottom: 1rem;
+        }
+
+        .modal-icon.success {
+            color: #43e97b;
+        }
+
+        .modal-icon.error {
+            color: #ff6b6b;
+        }
+
+        .modal-title {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            color: #2C3E50;
+        }
+
+        .modal-message {
+            font-size: 1.2rem;
+            color: #7F8C8D;
+            margin-bottom: 2rem;
+        }
+
+        .modal-stats {
+            background: #f8f9fa;
+            border-radius: 20px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.5rem 0;
+            border-bottom: 1px solid #dee2e6;
+        }
+
+        .stat-row:last-child {
+            border-bottom: none;
+        }
+
+        .stat-label {
+            font-weight: 600;
+            color: #7F8C8D;
+        }
+
+        .stat-value {
+            font-weight: 800;
+            color: #2C3E50;
+            font-size: 1.2rem;
+        }
+
+        .modal-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+        }
+
+        .btn-modal {
+            padding: 1rem 2rem;
+            border-radius: 20px;
+            font-weight: 700;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1.1rem;
+        }
+
+        .btn-modal.primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-modal.secondary {
+            background: #ecf0f1;
+            color: #2C3E50;
+        }
+
+        .btn-modal:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Animations */
+        @keyframes slideInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes popIn {
+            from {
+                opacity: 0;
+                transform: scale(0.5);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        @keyframes bounceIn {
+            0% {
+                opacity: 0;
+                transform: scale(0.3);
+            }
+
+            50% {
+                transform: scale(1.05);
+            }
+
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        @keyframes correctShake {
+
+            0%,
+            100% {
+                transform: translateX(0);
+            }
+
+            25% {
+                transform: translateX(-10px);
+            }
+
+            75% {
+                transform: translateX(10px);
+            }
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.1);
+            }
+        }
+
+        /* Score Popup Animation */
+        .score-popup {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+            color: white;
+            font-size: 3rem;
+            font-weight: 900;
+            padding: 2rem 3rem;
+            border-radius: 30px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+            z-index: 999;
+            animation: scorePopup 1.5s ease-out forwards;
+            pointer-events: none;
+        }
+
+        .score-popup.negative {
+            background: linear-gradient(135deg, #ff6b6b 0%, #ee5a6f 100%);
+        }
+
+        @keyframes scorePopup {
+            0% {
+                opacity: 0;
+                transform: translate(-50%, -50%) scale(0.5);
+            }
+
+            30% {
+                opacity: 1;
+                transform: translate(-50%, -50%) scale(1.2);
+            }
+
+            70% {
+                opacity: 1;
+                transform: translate(-50%, -80%) scale(1);
+            }
+
+            100% {
+                opacity: 0;
+                transform: translate(-50%, -120%) scale(0.8);
+            }
+        }
+
+        /* Toast Notification */
+        .toast-notification {
+            position: fixed;
+            top: 100px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(0, 0, 0, 0.9);
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            z-index: 998;
+            animation: toastSlide 3s ease-out forwards;
+            pointer-events: none;
+        }
+
+        .toast-notification.success {
+            background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+        }
+
+        .toast-notification.error {
+            background: linear-gradient(135deg, #ff6b6b 0%, #ee5a6f 100%);
+        }
+
+        @keyframes toastSlide {
+            0% {
+                opacity: 0;
+                transform: translateX(-50%) translateY(-20px);
+            }
+
+            10% {
+                opacity: 1;
+                transform: translateX(-50%) translateY(0);
+            }
+
+            90% {
+                opacity: 1;
+                transform: translateX(-50%) translateY(0);
+            }
+
+            100% {
+                opacity: 0;
+                transform: translateX(-50%) translateY(-20px);
+            }
+        }
+
+        /* ============================================
+           RESPONSIVE - ANAK-ANAK SEMUA PERANGKAT
+           HP (360px+), Tablet (768px+), Desktop (1024px+)
+           ============================================ */
+
+        @media (max-width: 992px) {
+            .game-container { max-width: 100%; }
+        }
+
+        @media (max-width: 768px) {
+            body { padding: 0.75rem; }
+            .game-board { padding: 1.25rem; border-radius: 20px; }
+            .header-row { gap: 0.5rem; }
+            .level-badge { font-size: 0.8rem; padding: 0.4rem 0.8rem; }
+            .question-number { font-size: 1rem; }
+            .stat-box { padding: 0.4rem 0.7rem; font-size: 0.9rem; gap: 0.3rem; }
+            .lives-display { font-size: 1.2rem; }
+            .color-block { width: 58px; height: 58px; font-size: 1.6rem; border-radius: 12px; }
+            .answer-box { width: 50px; height: 60px; font-size: 1.5rem; }
+            .section-title { font-size: 1.1rem; }
+            .hint-text { font-size: 1rem; }
+            .btn-game { padding: 0.75rem 1.4rem; font-size: 1rem; border-radius: 16px; }
+            .modal-content { padding: 1.5rem; border-radius: 20px; }
+            .modal-title { font-size: 1.8rem; }
+        }
+
+        @media (max-width: 480px) {
+            body { padding: 0.5rem; }
+            .game-header { padding: 0.75rem; border-radius: 15px; margin-bottom: 0.75rem; }
+            .back-btn { padding: 0.45rem 0.7rem; font-size: 0.85rem; }
+            .back-btn span { display: none; }
+            .level-badge { font-size: 0.75rem; padding: 0.35rem 0.65rem; border-radius: 10px; }
+            .question-number { font-size: 0.9rem; }
+            .stat-box { padding: 0.35rem 0.55rem; font-size: 0.85rem; border-radius: 10px; }
+            .stat-box i { font-size: 0.85rem; }
+            .lives-display { font-size: 1.1rem; gap: 0.2rem; }
+            .game-board { padding: 1rem; border-radius: 15px; margin-bottom: 0.75rem; }
+            .flag-display { width: 80px; height: 55px; font-size: 2.5rem; }
+            .visual-section { margin-bottom: 1rem; }
+            .hint-text { font-size: 0.9rem; }
+            .hint-content { font-size: 0.85rem; }
+            .section-title { font-size: 1rem; margin-bottom: 0.75rem; }
+            .letters-section { margin-bottom: 1rem; }
+            .color-block { width: 52px; height: 52px; font-size: 1.5rem; border-radius: 10px; }
+            .color-blocks { gap: 0.5rem; }
+            .answer-section { margin-bottom: 1rem; }
+            .answer-boxes { gap: 0.35rem; margin-bottom: 1rem; }
+            .answer-box { width: 44px; height: 52px; font-size: 1.3rem; border-radius: 10px; }
+            .action-buttons { gap: 0.6rem; }
+            .btn-game { padding: 0.7rem 1rem; font-size: 0.9rem; border-radius: 14px; }
+            .modal-content { padding: 1.25rem; border-radius: 15px; }
+            .modal-title { font-size: 1.5rem; }
+            .modal-message { font-size: 0.9rem; }
+            .btn-modal { padding: 0.75rem 1.25rem; font-size: 0.95rem; }
+        }
+
+        @media (max-width: 360px) {
+            .color-block { width: 46px; height: 46px; font-size: 1.3rem; }
+            .answer-box { width: 40px; height: 46px; font-size: 1.1rem; }
+            .btn-game { padding: 0.6rem 0.8rem; font-size: 0.85rem; }
+            .header-right { gap: 0.4rem; }
+            .stat-box { padding: 0.3rem 0.45rem; font-size: 0.78rem; }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Game Container -->
+    <div class="game-container">
+        <!-- Game Header -->
+        <div class="game-header">
+            <div class="header-row">
+                <div class="header-left">
+                    <button class="back-btn" onclick="confirmExit()">
+                        <i class="fas fa-arrow-left"></i>
+                        <span>Keluar</span>
+                    </button>
+                    <div class="level-badge" id="levelBadge">Level 1</div>
+                </div>
+                <div class="header-center">
+                    <div class="question-number" id="questionNumber">Soal 1/10</div>
+                </div>
+                <div class="header-right">
+                    <div class="stat-box">
+                        <i class="fas fa-trophy"></i>
+                        <span id="scoreDisplay">0</span>
+                    </div>
+                    <div class="stat-box">
+                        <i class="fas fa-clock"></i>
+                        <span id="timerDisplay">60</span>
+                    </div>
+                    <div class="lives-display" id="livesDisplay">
+                        <span class="heart">♥</span>
+                        <span class="heart">♥</span>
+                        <span class="heart">♥</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Game Board -->
+        <div class="game-board">
+            <!-- Visual Section -->
+            <div class="visual-section">
+                <div class="flag-display" id="flagDisplay">📦</div>
+                <div class="hint-text">Petunjuk:</div>
+                <div class="hint-content" id="hintDisplay">Tebak nama bendanya!</div>
+            </div>
+
+            <!-- Letters Section -->
+            <div class="letters-section">
+                <h3 class="section-title">Pilih Huruf dari Warna-Warna:</h3>
+                <div class="color-blocks" id="colorBlocks">
+                    <!-- Letters will be generated here -->
+                </div>
+            </div>
+
+            <!-- Answer Section -->
+            <div class="answer-section">
+                <h3 class="section-title">Jawaban Kamu:</h3>
+                <div class="answer-boxes" id="answerBoxes">
+                    <!-- Answer boxes will be generated here -->
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="action-buttons">
+                <button class="btn-game btn-submit" onclick="checkAnswer()">
+                    <i class="fas fa-check"></i>
+                    Cek Jawaban
+                </button>
+                <button class="btn-game btn-clear" onclick="clearAnswer()">
+                    <i class="fas fa-redo"></i>
+                    Ulangi
+                </button>
+                <button class="btn-game btn-hint" onclick="useHint()">
+                    <i class="fas fa-lightbulb"></i>
+                    Hint (-10 poin)
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Overlay -->
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal-content" id="modalContent">
+            <!-- Modal content will be dynamically generated -->
+        </div>
+    </div>
+
+    <!-- Bootstrap 5 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Data Objects -->
+    <script src="../js/data-objects.js"></script>
+
+    <!-- Game Logic -->
+    <script>
+        // Game State
+        let currentQuestion = 0;
+        let score = 0;
+        let lives = 3;
+        let timer = 60;
+        let timerInterval = null;
+        let currentObject = null;
+        let selectedLetters = [];
+        let scrambledLetters = [];
+        let level = 1;
+        let questionsData = [];
+        let correctAnswers = 0;
+        let hintsUsed = 0;
+
+        // Get URL parameters
+        const urlParams = new URLSearchParams(window.location.search);
+        const category = urlParams.get('category') || 'countries';
+        level = parseInt(urlParams.get('level')) || 1;
+
+        // Initialize Game
+        function initGame() {
+            // Set level badge
+            const levelNames = ['Mudah', 'Sedang', 'Sulit'];
+            document.getElementById('levelBadge').textContent = `Level ${level} - ${levelNames[level - 1]}`;
+
+            // Get questions for this level
+            questionsData = getObjectsByLevel(level);
+
+            // Shuffle questions
+            questionsData = shuffleArray(questionsData);
+
+            // Load first question
+            loadQuestion();
+
+            // Start timer
+            startTimer();
+        }
+
+        // Load Question
+        function loadQuestion() {
+            if (currentQuestion >= 10 || currentQuestion >= questionsData.length) {
+                endGame();
+                return;
+            }
+
+            currentObject = questionsData[currentQuestion];
+            selectedLetters = [];
+
+            // Update question number
+            document.getElementById('questionNumber').textContent = `Soal ${currentQuestion + 1}/10`;
+
+            // Generate scrambled letters
+            scrambledLetters = generateScrambledLetters(currentObject.name);
+
+            // Display flag (placeholder for now)
+            document.getElementById('flagDisplay').textContent = '📦';
+
+            // Display hint
+            document.getElementById('hintDisplay').textContent = currentObject.hints[0];
+
+            // Generate letter blocks
+            generateLetterBlocks();
+
+            // Generate answer boxes
+            generateAnswerBoxes();
+
+            // Reset and start timer
+            resetTimer();
+            startTimer();
+        }
+
+        // Generate Scrambled Letters
+        function generateScrambledLetters(word) {
+            // Convert word to uppercase, split into letters, and shuffle
+            const letters = word.toUpperCase().split('');
+            return shuffleArray(letters);
+        }
+
+        // Generate Letter Blocks
+        function generateLetterBlocks() {
+            const container = document.getElementById('colorBlocks');
+            container.innerHTML = '';
+
+            scrambledLetters.forEach((letter, index) => {
+                const block = document.createElement('div');
+                block.className = 'color-block';
+                block.textContent = letter;
+                block.dataset.index = index;
+                block.dataset.letter = letter;
+                block.style.animationDelay = `${index * 0.1}s`;
+
+                block.onclick = function () {
+                    if (!this.classList.contains('selected')) {
+                        selectLetter(this);
+                    }
+                };
+
+                container.appendChild(block);
+            });
+        }
+
+        // Generate Answer Boxes
+        function generateAnswerBoxes() {
+            const container = document.getElementById('answerBoxes');
+            container.innerHTML = '';
+
+            for (let i = 0; i < currentObject.name.length; i++) {
+                const box = document.createElement('div');
+                box.className = 'answer-box';
+                box.dataset.position = i;
+
+                const removeBtn = document.createElement('div');
+                removeBtn.className = 'remove-btn';
+                removeBtn.innerHTML = '<i class="fas fa-times"></i>';
+                removeBtn.onclick = function () {
+                    removeLetter(i);
+                };
+
+                box.appendChild(removeBtn);
+                container.appendChild(box);
+            }
+        }
+
+
+        // Remove Letter
+
+        function removeLetter(position) {
+            if (selectedLetters[position]) {
+                const blockIndex = selectedLetters[position].blockIndex;
+                const block = document.querySelector(`.color-block[data-index="${blockIndex}"]`);
+                if (block) {
+                    block.classList.remove('selected');
+                }
+
+                selectedLetters.splice(position, 1);
+                updateAnswerBoxes();
+                playSound('click');
+            }
+        }
+
+        // Update Answer Boxes
+        function updateAnswerBoxes() {
+            const boxes = document.querySelectorAll('.answer-box');
+            boxes.forEach((box, index) => {
+                if (selectedLetters[index]) {
+                    box.textContent = selectedLetters[index].letter;
+                    box.classList.add('filled');
+
+                    // Re-add remove button
+                    let removeBtn = box.querySelector('.remove-btn');
+                    if (!removeBtn) {
+                        removeBtn = document.createElement('div');
+                        removeBtn.className = 'remove-btn';
+                        removeBtn.innerHTML = '<i class="fas fa-times"></i>';
+                        removeBtn.onclick = function () {
+                            removeLetter(index);
+                        };
+                        box.appendChild(removeBtn);
+                    }
+                } else {
+                    box.textContent = '';
+                    box.classList.remove('filled');
+                    const removeBtn = box.querySelector('.remove-btn');
+                    if (removeBtn) removeBtn.remove();
+                }
+            });
+        }
+
+        // Check Answer
+        function checkAnswer() {
+            const userAnswer = selectedLetters.map(item => item.letter).join('');
+
+            if (userAnswer.length !== currentObject.name.length) {
+                showToast('Lengkapi semua huruf!', 'error');
+                playWrongSound();
+                return;
+            }
+
+            if (userAnswer === currentObject.name) {
+                // Correct!
+                correctAnswer();
+            } else {
+                // Wrong!
+                wrongAnswer();
+            }
+        }
+
+
+        // Next Question
+        function nextQuestion() {
+            currentQuestion++;
+            loadQuestion();
+        }
+
+        // Update Lives
+        function updateLives() {
+            const hearts = document.querySelectorAll('.heart');
+            hearts.forEach((heart, index) => {
+                if (index >= lives) {
+                    heart.classList.add('lost');
+                } else {
+                    heart.classList.remove('lost');
+                }
+            });
+        }
+
+        // Timer Functions
+        function startTimer() {
+            stopTimer();
+            timerInterval = setInterval(() => {
+                timer--;
+                document.getElementById('timerDisplay').textContent = timer;
+
+                if (timer <= 10) {
+                    document.getElementById('timerDisplay').style.color = '#ff6b6b';
+                }
+
+                if (timer <= 0) {
+                    // Time's up
+                    stopTimer();
+                    wrongAnswer(true);
+                }
+            }, 1000);
+        }
+
+        function resetTimer() {
+            timer = 60;
+            document.getElementById('timerDisplay').textContent = timer;
+            document.getElementById('timerDisplay').style.color = '';
+        }
+
+        function stopTimer() {
+            clearInterval(timerInterval);
+        }
+
+        // End Game
+        function endGame() {
+            stopTimer();
+
+            // Calculate stars
+            const percentage = (correctAnswers / 10) * 100;
+            let stars = 0;
+            if (percentage >= 90) stars = 3;
+            else if (percentage >= 70) stars = 2;
+            else if (percentage >= 50) stars = 1;
+
+            // Save progress
+            saveProgress(stars, score);
+
+            // Show completion modal
+            showCompletionModal(stars);
+        }
+
+        // Game Over
+        function gameOver() {
+            stopTimer();
+            showGameOverModal();
+        }
+
+        // Show Completion Modal
+        function showCompletionModal(stars) {
+            const starsHtml = '★'.repeat(stars) + '☆'.repeat(3 - stars);
+
+            document.getElementById('modalContent').innerHTML = `
+                <div class="modal-icon success">
+                    <i class="fas fa-trophy"></i>
+                </div>
+                <h2 class="modal-title">Level Selesai!</h2>
+                <p class="modal-message">Selamat! Kamu telah menyelesaikan level ini!</p>
+                <div style="font-size: 3rem; color: #FFD700; margin-bottom: 1rem;">
+                    ${starsHtml}
+                </div>
+                <div class="modal-stats">
+                    <div class="stat-row">
+                        <span class="stat-label">Skor Akhir</span>
+                        <span class="stat-value">${score}</span>
+                    </div>
+                    <div class="stat-row">
+                        <span class="stat-label">Jawaban Benar</span>
+                        <span class="stat-value">${correctAnswers}/10</span>
+                    </div>
+                    <div class="stat-row">
+                        <span class="stat-label">Bintang</span>
+                        <span class="stat-value">${stars}/3</span>
+                    </div>
+                </div>
+                <div class="modal-buttons">
+                    <button class="btn-modal primary" onclick="playAgain()">
+                        <i class="fas fa-redo"></i> Main Lagi
+                    </button>
+                    <button class="btn-modal secondary" onclick="backToLevels()">
+                        <i class="fas fa-list"></i> Pilih Level
+                    </button>
+                </div>
+            `;
+
+            document.getElementById('modalOverlay').classList.add('show');
+
+            // PLAY VICTORY SOUND AND NARRATION
+            playVictorySound();
+            playVictoryNarration();
+        }
+
+        // Show Game Over Modal
+        function showGameOverModal() {
+            document.getElementById('modalContent').innerHTML = `
+                <div class="modal-icon error">
+                    <i class="fas fa-heart-broken"></i>
+                </div>
+                <h2 class="modal-title">Game Over</h2>
+                <p class="modal-message">Nyawa habis! Jangan menyerah, coba lagi!</p>
+                <div class="modal-stats">
+                    <div class="stat-row">
+                        <span class="stat-label">Skor Akhir</span>
+                        <span class="stat-value">${score}</span>
+                    </div>
+                    <div class="stat-row">
+                        <span class="stat-label">Jawaban Benar</span>
+                        <span class="stat-value">${correctAnswers}/${currentQuestion + 1}</span>
+                    </div>
+                </div>
+                <div class="modal-buttons">
+                    <button class="btn-modal primary" onclick="playAgain()">
+                        <i class="fas fa-redo"></i> Coba Lagi
+                    </button>
+                    <button class="btn-modal secondary" onclick="backToLevels()">
+                        <i class="fas fa-arrow-left"></i> Kembali
+                    </button>
+                </div>
+            `;
+
+            document.getElementById('modalOverlay').classList.add('show');
+
+            // PLAY DEFEAT SOUND AND NARRATION
+            playDefeatSound();
+            playDefeatNarration();
+        }
+
+        // Save Progress
+        function saveProgress(stars, finalScore) {
+            const progress = JSON.parse(localStorage.getItem('progress')) || {};
+            if (!progress[category]) {
+                progress[category] = { level: 1, scores: [0, 0, 0], stars: [0, 0, 0] };
+            }
+
+            // Update scores and stars
+            const levelIndex = level - 1;
+            if (finalScore > progress[category].scores[levelIndex]) {
+                progress[category].scores[levelIndex] = finalScore;
+            }
+            if (stars > progress[category].stars[levelIndex]) {
+                progress[category].stars[levelIndex] = stars;
+            }
+
+            // Unlock next level
+            if (stars > 0 && level < 3) {
+                if (progress[category].level <= level) {
+                    progress[category].level = level + 1;
+                }
+            }
+
+            localStorage.setItem('progress', JSON.stringify(progress));
+        }
+
+        // Modal Actions
+        function playAgain() {
+            stopNarration(); // Stop voice narration
+            window.location.reload();
+        }
+
+        function backToLevels() {
+            stopNarration(); // Stop voice narration
+            window.location.href = `level-selection.html?category=${category}`;
+        }
+
+        // Confirm Exit
+        function confirmExit() {
+            if (confirm('Yakin ingin keluar? Progress tidak akan disimpan!')) {
+                stopNarration(); // Stop voice narration
+                stopTimer();
+                window.location.href = `level-selection.html?category=${category}`;
+            }
+        }
+
+        // ==================== AUDIO SYSTEM ====================
+        // Web Audio API - Generate sounds programmatically
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        const audioContext = new AudioContext();
+
+        // Play Click Sound
+        function playClickSound() {
+            const oscillator = audioContext.createOscillator();
+            const gainNode = audioContext.createGain();
+
+            oscillator.connect(gainNode);
+            gainNode.connect(audioContext.destination);
+
+            oscillator.frequency.value = 800;
+            oscillator.type = 'sine';
+
+            gainNode.gain.setValueAtTime(0.3, audioContext.currentTime);
+            gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.1);
+
+            oscillator.start(audioContext.currentTime);
+            oscillator.stop(audioContext.currentTime + 0.1);
+        }
+
+        // Play Correct Sound
+        function playCorrectSound() {
+            // Happy ascending melody
+            const notes = [523.25, 659.25, 783.99]; // C5, E5, G5
+            notes.forEach((freq, index) => {
+                const oscillator = audioContext.createOscillator();
+                const gainNode = audioContext.createGain();
+
+                oscillator.connect(gainNode);
+                gainNode.connect(audioContext.destination);
+
+                oscillator.frequency.value = freq;
+                oscillator.type = 'sine';
+
+                const startTime = audioContext.currentTime + (index * 0.1);
+                gainNode.gain.setValueAtTime(0.3, startTime);
+                gainNode.gain.exponentialRampToValueAtTime(0.01, startTime + 0.3);
+
+                oscillator.start(startTime);
+                oscillator.stop(startTime + 0.3);
+            });
+        }
+
+        // Play Wrong Sound
+        function playWrongSound() {
+            // Descending buzz
+            const oscillator = audioContext.createOscillator();
+            const gainNode = audioContext.createGain();
+
+            oscillator.connect(gainNode);
+            gainNode.connect(audioContext.destination);
+
+            oscillator.frequency.setValueAtTime(400, audioContext.currentTime);
+            oscillator.frequency.exponentialRampToValueAtTime(200, audioContext.currentTime + 0.3);
+            oscillator.type = 'sawtooth';
+
+            gainNode.gain.setValueAtTime(0.3, audioContext.currentTime);
+            gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.3);
+
+            oscillator.start(audioContext.currentTime);
+            oscillator.stop(audioContext.currentTime + 0.3);
+        }
+
+        // Play Hint Sound
+        function playHintSound() {
+            const oscillator = audioContext.createOscillator();
+            const gainNode = audioContext.createGain();
+
+            oscillator.connect(gainNode);
+            gainNode.connect(audioContext.destination);
+
+            oscillator.frequency.value = 1000;
+            oscillator.type = 'sine';
+
+            gainNode.gain.setValueAtTime(0.2, audioContext.currentTime);
+            gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.2);
+
+            oscillator.start(audioContext.currentTime);
+            oscillator.stop(audioContext.currentTime + 0.2);
+        }
+
+        // Play Victory Sound (Happy Fanfare)
+        function playVictorySound() {
+            // Victory fanfare: C-E-G-C (major chord ascension)
+            const victoryMelody = [
+                { freq: 523.25, time: 0 },      // C5
+                { freq: 659.25, time: 0.15 },   // E5
+                { freq: 783.99, time: 0.3 },    // G5
+                { freq: 1046.50, time: 0.45 },  // C6
+                { freq: 783.99, time: 0.6 },    // G5
+                { freq: 1046.50, time: 0.75 }   // C6 (finale)
+            ];
+
+            victoryMelody.forEach(note => {
+                const oscillator = audioContext.createOscillator();
+                const gainNode = audioContext.createGain();
+
+                oscillator.connect(gainNode);
+                gainNode.connect(audioContext.destination);
+
+                oscillator.frequency.value = note.freq;
+                oscillator.type = 'sine';
+
+                const startTime = audioContext.currentTime + note.time;
+                gainNode.gain.setValueAtTime(0.4, startTime);
+                gainNode.gain.exponentialRampToValueAtTime(0.01, startTime + 0.3);
+
+                oscillator.start(startTime);
+                oscillator.stop(startTime + 0.3);
+            });
+        }
+
+        // Play Defeat Sound (Sad Descending)
+        function playDefeatSound() {
+            // Sad descending melody: G-E-C
+            const defeatMelody = [
+                { freq: 783.99, time: 0 },     // G5
+                { freq: 659.25, time: 0.2 },   // E5
+                { freq: 523.25, time: 0.4 }    // C5
+            ];
+
+            defeatMelody.forEach(note => {
+                const oscillator = audioContext.createOscillator();
+                const gainNode = audioContext.createGain();
+
+                oscillator.connect(gainNode);
+                gainNode.connect(audioContext.destination);
+
+                oscillator.frequency.value = note.freq;
+                oscillator.type = 'triangle';
+
+                const startTime = audioContext.currentTime + note.time;
+
+                // Get SFX volume
+                const settings = JSON.parse(localStorage.getItem('gameSettings')) || { sfxVolume: 80 };
+                const sfxVolume = (settings.sfxVolume / 100) * 0.3; // Base volume 0.3
+
+                gainNode.gain.setValueAtTime(sfxVolume, startTime);
+                gainNode.gain.exponentialRampToValueAtTime(0.01, startTime + 0.4);
+
+                oscillator.start(startTime);
+                oscillator.stop(startTime + 0.4);
+            });
+        }
+
+        // Voice Narration using Web Speech API
+        function speakNarration(text) {
+            // Check settings
+            const settings = JSON.parse(localStorage.getItem('gameSettings')) || { narration: true };
+            if (!settings.narration) return;
+
+            // Check if Speech Synthesis is supported
+            if ('speechSynthesis' in window) {
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.lang = 'id-ID'; // Indonesian language
+                utterance.rate = 0.9; // Slightly slower for clarity
+                utterance.pitch = 1.1; // Slightly higher pitch
+                utterance.volume = 1.0; // Full volume
+
+                window.speechSynthesis.speak(utterance);
+            }
+        }
+
+        // Victory Narration
+        function playVictoryNarration() {
+            const narrationText = `
+                Selamat! Kamu telah menyelesaikan level ini!
+                Apakah kamu ingin melanjutkan permainan?
+                Jika iya, silahkan klik Pilih Level untuk permainan selanjutnya.
+                Jika ingin mengulangi permainan, silahkan klik Main Lagi.
+                Terima kasih!
+            `;
+
+            // Wait for victory sound to finish (about 1 second), then speak
+            setTimeout(() => {
+                speakNarration(narrationText);
+            }, 1200);
+        }
+
+        // Defeat Narration
+        function playDefeatNarration() {
+            const narrationText = `
+                Sayang sekali, nyawa kamu habis!
+                Jangan menyerah, coba lagi!
+                Jika ingin mencoba lagi, silahkan klik Coba Lagi.
+                Jika ingin kembali, silahkan klik Kembali.
+                Terima kasih!
+            `;
+
+            // Wait for defeat sound to finish (about 0.8 seconds), then speak
+            setTimeout(() => {
+                speakNarration(narrationText);
+            }, 1000);
+        }
+
+        // Stop all speech
+        function stopNarration() {
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+            }
+        }
+
+        // ==================== VISUAL FEEDBACK ====================
+        // Show Score Popup
+        function showScorePopup(points, isPositive = true) {
+            // Remove existing popup
+            const existing = document.querySelector('.score-popup');
+            if (existing) existing.remove();
+
+            // Create popup
+            const popup = document.createElement('div');
+            popup.className = 'score-popup' + (isPositive ? '' : ' negative');
+            popup.innerHTML = `
+                <i class="fas fa-${isPositive ? 'check-circle' : 'times-circle'}"></i><br>
+                ${isPositive ? '+' : ''}${points} poin
+            `;
+
+            document.body.appendChild(popup);
+
+            // Remove after animation
+            setTimeout(() => {
+                popup.remove();
+            }, 1500);
+        }
+
+        // Show Toast Notification
+        function showToast(message, type = 'success') {
+            // Remove existing toasts
+            const existing = document.querySelector('.toast-notification');
+            if (existing) existing.remove();
+
+            // Create toast
+            const toast = document.createElement('div');
+            toast.className = `toast-notification ${type}`;
+            toast.innerHTML = `
+                <i class="fas fa-${type === 'success' ? 'check-circle' : 'exclamation-circle'}"></i>
+                ${message}
+            `;
+
+            document.body.appendChild(toast);
+
+            // Remove after animation
+            setTimeout(() => {
+                toast.remove();
+            }, 3000);
+        }
+
+        // ==================== GAME LOGIC ====================
+        // Correct Answer
+        function correctAnswer() {
+            stopTimer(); // Pause timer on correct answer
+            correctAnswers++;
+
+            // Calculate points
+            const timeBonus = Math.floor(timer / 2);
+            const basePoints = level * 10;
+            const points = basePoints + timeBonus;
+            score += points;
+
+            // Update display
+            document.getElementById('scoreDisplay').textContent = score;
+
+            // SHOW SCORE POPUP with points earned
+            showScorePopup(points, true);
+
+            // Play CORRECT sound
+            playCorrectSound();
+
+            // Animate blocks
+            document.querySelectorAll('.color-block').forEach(block => {
+                block.classList.add('correct');
+            });
+
+            // Show success toast
+            setTimeout(() => {
+                showToast(`✓ BENAR! Nama benda: ${currentObject.indonesian}`, 'success');
+                setTimeout(() => {
+                    nextQuestion();
+                }, 1500);
+            }, 500);
+        }
+
+        // Wrong Answer
+        function wrongAnswer(isTimeout = false) {
+            stopTimer(); // Pause timer on wrong answer
+            lives--;
+            updateLives();
+
+            // Play WRONG sound
+            playWrongSound();
+
+            // Show negative feedback
+            showToast(isTimeout ? `✗ WAKTU HABIS!` : `✗ SALAH! Coba lagi!`, 'error');
+
+            // Shake animation
+            document.querySelector('.game-board').style.animation = 'correctShake 0.5s';
+            setTimeout(() => {
+                document.querySelector('.game-board').style.animation = '';
+            }, 500);
+
+            if (lives <= 0) {
+                // Game Over
+                setTimeout(() => {
+                    gameOver();
+                }, 1000);
+            } else {
+                // Clear answer after delay
+                setTimeout(() => {
+                    clearAnswer();
+                    if (isTimeout) {
+                        resetTimer();
+                    }
+                    startTimer();
+                }, 1000);
+            }
+        }
+
+        // Select Letter
+        function selectLetter(block) {
+            if (selectedLetters.length >= currentObject.name.length) {
+                return;
+            }
+
+            const letter = block.dataset.letter;
+            const index = parseInt(block.dataset.index);
+
+            selectedLetters.push({ letter, blockIndex: index });
+            block.classList.add('selected');
+
+            // Update answer box
+            updateAnswerBoxes();
+
+            // Play click sound
+            playClickSound();
+        }
+
+        // Use Hint
+        function useHint() {
+            if (score < 10) {
+                showToast('Poin tidak cukup untuk hint!', 'error');
+                playWrongSound();
+                return;
+            }
+
+            score -= 10;
+            hintsUsed++;
+            document.getElementById('scoreDisplay').textContent = score;
+
+            // Show score reduction
+            showScorePopup(-10, false);
+
+            // Show second hint
+            document.getElementById('hintDisplay').textContent = currentObject.hints[1] || currentObject.hints[0];
+
+            // Show Indonesian name
+            showToast(`💡 Nama Indonesia: ${currentObject.indonesian}`, 'success');
+            playHintSound();
+        }
+
+        // Clear Answer
+        function clearAnswer() {
+            selectedLetters = [];
+            document.querySelectorAll('.color-block').forEach(block => {
+                block.classList.remove('selected');
+            });
+            updateAnswerBoxes();
+            playClickSound();
+        }
+
+        // Play Sound (legacy function - now redirects to specific sounds)
+        function playSound(type) {
+            if (type === 'click') playClickSound();
+            else if (type === 'correct') playCorrectSound();
+            else if (type === 'wrong') playWrongSound();
+            else if (type === 'hint') playHintSound();
+        }
+
+
+        // Utility: Shuffle Array
+        function shuffleArray(array) {
+            const newArray = [...array];
+            for (let i = newArray.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [newArray[i], newArray[j]] = [newArray[j], newArray[i]];
+            }
+            return newArray;
+        }
+
+        // Initialize game on load
+        window.addEventListener('load', initGame);
+
+        // Prevent accidental page close
+        window.addEventListener('beforeunload', function (e) {
+            if (currentQuestion > 0 && currentQuestion < 10) {
+                e.preventDefault();
+                e.returnValue = '';
+            }
+        });
+    </script>
+</body>
+
+</html>

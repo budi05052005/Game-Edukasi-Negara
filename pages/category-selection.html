@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pilih Kategori - Word Quest</title>
+
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Google Fonts - Poppins -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 2rem 1rem;
+            overflow-x: hidden;
+        }
+
+        .navbar-custom {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(20px);
+            border-radius: 20px;
+            padding: 1rem 1.5rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            animation: slideInDown 0.6s ease-out;
+        }
+
+        .back-btn {
+            background: rgba(255, 255, 255, 0.2);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            color: white;
+            padding: 0.6rem 1.2rem;
+            border-radius: 15px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .back-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateX(-5px);
+            color: white;
+        }
+
+        .page-title {
+            color: white;
+            font-size: 2.5rem;
+            font-weight: 800;
+            text-align: center;
+            margin: 0;
+            text-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+        }
+
+        .container-main {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 3rem;
+            animation: fadeIn 0.8s ease-out 0.3s backwards;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 0.5rem;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .section-subtitle {
+            font-size: 1.1rem;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .category-card {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(20px);
+            border: 3px solid rgba(255, 255, 255, 0.2);
+            border-radius: 30px;
+            padding: 2rem;
+            text-decoration: none;
+            color: white;
+            transition: all 0.4s ease;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+            position: relative;
+            overflow: hidden;
+            animation: popIn 0.6s ease-out backwards;
+            cursor: pointer;
+        }
+
+        .category-card:nth-child(1) {
+            animation-delay: 0.4s;
+        }
+
+        .category-card:nth-child(2) {
+            animation-delay: 0.5s;
+        }
+
+        .category-card:nth-child(3) {
+            animation-delay: 0.6s;
+        }
+
+        .category-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0) 100%);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .category-card:hover::before {
+            opacity: 1;
+        }
+
+        .category-card:hover {
+            transform: translateY(-15px) scale(1.05);
+            border-color: white;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        .category-card:active {
+            transform: translateY(-10px) scale(1.02);
+        }
+
+        .category-icon-wrapper {
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 1.5rem;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            border-radius: 30px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 15px 40px rgba(245, 87, 108, 0.4);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .category-card:hover .category-icon-wrapper {
+            transform: scale(1.1) rotate(5deg);
+            box-shadow: 0 20px 50px rgba(245, 87, 108, 0.6);
+        }
+
+        .category-icon-wrapper::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            animation: shine 3s linear infinite;
+        }
+
+        .category-icon {
+            font-size: 4rem;
+            color: white;
+            z-index: 1;
+        }
+
+        .category-card.countries .category-icon-wrapper {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            box-shadow: 0 15px 40px rgba(79, 172, 254, 0.4);
+        }
+
+        .category-card.animals .category-icon-wrapper {
+            background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+            box-shadow: 0 15px 40px rgba(67, 233, 123, 0.4);
+        }
+
+        .category-card.objects .category-icon-wrapper {
+            background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+            box-shadow: 0 15px 40px rgba(250, 112, 154, 0.4);
+        }
+
+        .category-title {
+            font-size: 2rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+            text-align: center;
+        }
+
+        .category-description {
+            font-size: 1rem;
+            color: rgba(255, 255, 255, 0.9);
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .category-stats {
+            display: flex;
+            justify-content: space-around;
+            padding-top: 1rem;
+            border-top: 2px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-label {
+            font-size: 0.8rem;
+            color: rgba(255, 255, 255, 0.8);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 0.3rem;
+        }
+
+        .stat-value {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #FFD700;
+        }
+
+        .badge-new {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 0.4rem 1rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            box-shadow: 0 5px 15px rgba(245, 87, 108, 0.4);
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        /* Info Section */
+        .info-section {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            border-radius: 20px;
+            padding: 1.5rem;
+            margin-top: 3rem;
+            text-align: center;
+            animation: slideInUp 0.8s ease-out 0.7s backwards;
+        }
+
+        .info-section h3 {
+            color: white;
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .info-section p {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 1rem;
+            margin: 0;
+        }
+
+        /* Animations */
+        @keyframes slideInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes popIn {
+            from {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes shine {
+            0% {
+                transform: translateX(-100%) translateY(-100%) rotate(45deg);
+            }
+
+            100% {
+                transform: translateX(100%) translateY(100%) rotate(45deg);
+            }
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+
+            50% {
+                transform: scale(1.05);
+                opacity: 0.9;
+            }
+        }
+
+        /* ============================================
+           RESPONSIVE - ANAK-ANAK SEMUA PERANGKAT
+           ============================================ */
+
+        @media (max-width: 992px) {
+            .categories-grid {
+                grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+                gap: 1.5rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            body { padding: 1rem 0.75rem; }
+
+            .navbar-custom { padding: 0.75rem 1rem; margin-bottom: 1.25rem; }
+
+            .page-title { font-size: 1.8rem; }
+            .section-title { font-size: 1.5rem; }
+            .section-header { margin-bottom: 1.5rem; }
+
+            /* Kartu kategori horizontal di tablet */
+            .categories-grid {
+                grid-template-columns: 1fr;
+                gap: 1.25rem;
+            }
+
+            .category-card {
+                display: flex;
+                flex-direction: row;
+                align-items: center;
+                gap: 1.5rem;
+                padding: 1.5rem;
+                text-align: left;
+            }
+
+            .category-icon-wrapper { width: 90px; height: 90px; flex-shrink: 0; margin: 0; }
+            .category-icon { font-size: 3rem; }
+            .category-title { font-size: 1.6rem; text-align: left; }
+            .category-description { text-align: left; }
+            .category-stats { justify-content: flex-start; }
+        }
+
+        @media (max-width: 480px) {
+            body { padding: 0.75rem 0.5rem; }
+
+            .navbar-custom { padding: 0.6rem 0.85rem; border-radius: 14px; margin-bottom: 1rem; }
+
+            .back-btn { padding: 0.45rem 0.7rem; font-size: 0.85rem; }
+            .back-btn span { display: none; }
+
+            .page-title { font-size: 1.4rem; }
+            .section-title { font-size: 1.2rem; }
+
+            .category-card {
+                padding: 1rem 1.25rem;
+                gap: 1rem;
+                border-radius: 20px;
+            }
+
+            .category-icon-wrapper { width: 72px; height: 72px; border-radius: 20px; }
+            .category-icon { font-size: 2.5rem; }
+            .category-title { font-size: 1.4rem; margin-bottom: 0.3rem; }
+            .category-description { font-size: 0.85rem; margin-bottom: 1rem; }
+
+            .stat-value { font-size: 1.3rem; }
+            .stat-label { font-size: 0.75rem; }
+
+            .info-section { margin-top: 1.5rem; padding: 1rem; }
+            .info-section h3 { font-size: 1.1rem; }
+            .info-section p { font-size: 0.9rem; }
+        }
+
+        @media (max-width: 360px) {
+            .category-card { padding: 0.85rem 1rem; gap: 0.75rem; }
+            .category-icon-wrapper { width: 60px; height: 60px; }
+            .category-icon { font-size: 2rem; }
+            .category-title { font-size: 1.2rem; }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navigation Bar -->
+    <div class="navbar-custom">
+        <div class="d-flex justify-content-between align-items-center">
+            <a href="splash3.html" class="back-btn">
+                <i class="fas fa-arrow-left"></i>
+                <span>Kembali</span>
+            </a>
+            <h1 class="page-title m-0">Pilih Kategori</h1>
+            <div style="width: 110px;"></div> <!-- Spacer for centering -->
+        </div>
+    </div>
+
+    <!-- Main Container -->
+    <div class="container-main">
+        <!-- Section Header -->
+        <div class="section-header">
+            <h2 class="section-title">Kategori Permainan</h2>
+            <p class="section-subtitle">Pilih kategori yang ingin kamu mainkan!</p>
+        </div>
+
+        <!-- Categories Grid -->
+        <div class="categories-grid">
+            <!-- Countries Category -->
+            <a href="level-selection.html?category=countries" class="category-card countries" data-category="countries">
+                <div class="badge-new">Populer</div>
+                <div class="category-icon-wrapper">
+                    <i class="fas fa-flag category-icon"></i>
+                </div>
+                <h3 class="category-title">Negara</h3>
+                <p class="category-description">
+                    Belajar nama-nama negara di dunia dengan bendera mereka
+                </p>
+                <div class="category-stats">
+                    <div class="stat-item">
+                        <div class="stat-label">Soal</div>
+                        <div class="stat-value">30</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-label">Level</div>
+                        <div class="stat-value">3</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-label">Skor</div>
+                        <div class="stat-value" id="scoreCountries">0</div>
+                    </div>
+                </div>
+            </a>
+
+            <!-- Animals Category -->
+            <a href="level-selection.html?category=animals" class="category-card animals" data-category="animals">
+                <div class="category-icon-wrapper">
+                    <i class="fas fa-paw category-icon"></i>
+                </div>
+                <h3 class="category-title">Hewan</h3>
+                <p class="category-description">
+                    Kenali nama-nama hewan dalam bahasa Inggris
+                </p>
+                <div class="category-stats">
+                    <div class="stat-item">
+                        <div class="stat-label">Soal</div>
+                        <div class="stat-value">30</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-label">Level</div>
+                        <div class="stat-value">3</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-label">Skor</div>
+                        <div class="stat-value" id="scoreAnimals">0</div>
+                    </div>
+                </div>
+            </a>
+
+            <!-- Objects Category -->
+            <a href="level-selection.html?category=objects" class="category-card objects" data-category="objects">
+                <div class="category-icon-wrapper">
+                    <i class="fas fa-cube category-icon"></i>
+                </div>
+                <h3 class="category-title">Benda</h3>
+                <p class="category-description">
+                    Pelajari nama benda-benda sehari-hari
+                </p>
+                <div class="category-stats">
+                    <div class="stat-item">
+                        <div class="stat-label">Soal</div>
+                        <div class="stat-value">30</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-label">Level</div>
+                        <div class="stat-value">3</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-label">Skor</div>
+                        <div class="stat-value" id="scoreObjects">0</div>
+                    </div>
+                </div>
+            </a>
+        </div>
+
+        <!-- Info Section -->
+        <div class="info-section">
+            <h3><i class="fas fa-lightbulb"></i> Tips Bermain</h3>
+            <p>
+                Setiap kategori memiliki 3 level kesulitan: Mudah, Sedang, dan Sulit.
+                Kumpulkan poin sebanyak-banyaknya dan raih bintang di setiap level!
+            </p>
+        </div>
+    </div>
+
+    <!-- Bootstrap 5 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Main Script -->
+    <script>
+        // Load scores from localStorage
+        function loadScores() {
+            const scores = JSON.parse(localStorage.getItem('scores')) || {
+                countries: [],
+                animals: [],
+                objects: []
+            };
+
+            // Calculate highest score for each category
+            const highestCountries = Math.max(...scores.countries, 0);
+            const highestAnimals = Math.max(...scores.animals, 0);
+            const highestObjects = Math.max(...scores.objects, 0);
+
+            document.getElementById('scoreCountries').textContent = highestCountries;
+            document.getElementById('scoreAnimals').textContent = highestAnimals;
+            document.getElementById('scoreObjects').textContent = highestObjects;
+        }
+
+        // Save selected category to localStorage
+        function saveCategory(category) {
+            localStorage.setItem('selectedCategory', category);
+        }
+
+        // Play click sound
+        function playClickSound() {
+            // Uncomment when audio is available
+            // const audio = new Audio('../assets/audio/effects/click.mp3');
+            // audio.volume = 0.5;
+            // audio.play().catch(e => console.log('Audio prevented'));
+        }
+
+        // Add click event to category cards
+        document.querySelectorAll('.category-card').forEach(card => {
+            card.addEventListener('click', function (e) {
+                playClickSound();
+                const category = this.getAttribute('data-category');
+                saveCategory(category);
+
+                // Add visual feedback
+                this.style.transform = 'scale(0.95)';
+                setTimeout(() => {
+                    this.style.transform = '';
+                }, 100);
+            });
+        });
+
+        // Initialize on load
+        window.addEventListener('load', function () {
+            loadScores();
+        });
+
+        // Keyboard navigation
+        document.addEventListener('keydown', function (e) {
+            if (e.key === '1') {
+                document.querySelector('.category-card.countries').click();
+            } else if (e.key === '2') {
+                document.querySelector('.category-card.animals').click();
+            } else if (e.key === '3') {
+                document.querySelector('.category-card.objects').click();
+            } else if (e.key === 'Escape') {
+                window.location.href = 'splash3.html';
+            }
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kunci Jawaban - Word Quest</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #f8f9fa;
+            color: #333;
+            padding-top: 2rem;
+            min-height: 100vh;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 3rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 3rem 1rem;
+            border-radius: 0 0 50px 50px;
+            margin-top: -2rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .category-section {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s;
+        }
+
+        .cat-title {
+            font-weight: 800;
+            color: #667eea;
+            border-bottom: 3px solid #f0f0f0;
+            padding-bottom: 1rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .level-badge {
+            font-size: 0.8rem;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            color: white;
+            font-weight: 600;
+        }
+
+        .bg-easy {
+            background: #2ecc71;
+        }
+
+        .bg-medium {
+            background: #f39c12;
+        }
+
+        .bg-hard {
+            background: #e74c3c;
+        }
+
+        .word-item {
+            padding: 0.8rem;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .word-item:last-child {
+            border-bottom: none;
+        }
+
+        .word-en {
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: #2c3e50;
+        }
+
+        .word-id {
+            color: #7f8c8d;
+            font-style: italic;
+        }
+
+        .back-fab {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: #667eea;
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.5rem;
+            text-decoration: none;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s;
+            z-index: 100;
+        }
+
+        .back-fab:hover {
+            transform: scale(1.1);
+            background: #764ba2;
+            color: white;
+        }
+
+        .print-btn {
+            position: fixed;
+            bottom: 2rem;
+            left: 2rem;
+            background: white;
+            color: #333;
+            padding: 0.8rem 1.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s;
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .print-btn:hover {
+            background: #eee;
+            color: #333;
+        }
+
+        @media print {
+            .header {
+                padding: 1rem;
+                margin-top: 0;
+                background: none;
+                color: black;
+                box-shadow: none;
+            }
+
+            .back-fab,
+            .print-btn {
+                display: none;
+            }
+
+            body {
+                background: white;
+                padding-top: 0;
+            }
+
+            .category-section {
+                box-shadow: none;
+                border: 1px solid #ddd;
+                break-inside: avoid;
+            }
+        }
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header { padding: 2rem 1rem 1.5rem; border-radius: 0 0 30px 30px; }
+            .category-section { padding: 1.25rem; }
+        }
+
+        @media (max-width: 480px) {
+            body { padding-top: 0; }
+            .header { padding: 1.5rem 1rem 1.25rem; border-radius: 0 0 20px 20px; }
+            .header h1 { font-size: 1.5rem; }
+            .category-section { padding: 1rem; border-radius: 15px; }
+            .cat-title { font-size: 1rem; flex-wrap: wrap; }
+            .word-item { flex-direction: column; align-items: flex-start; gap: 0.25rem; padding: 0.65rem; }
+            .word-en { font-size: 1rem; }
+            .word-id { font-size: 0.85rem; }
+            .back-fab { bottom: 1rem; right: 1rem; width: 52px; height: 52px; font-size: 1.2rem; }
+            .print-btn { bottom: 1rem; left: 1rem; padding: 0.65rem 1rem; font-size: 0.85rem; }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="header">
+        <h1><i class="fas fa-key me-3"></i>Kunci Jawaban Word Quest</h1>
+        <p class="mb-0">Daftar lengkap kata dalam Bahasa Inggris dan Indonesia untuk semua level.</p>
+    </div>
+
+    <div class="container pb-5">
+        <!-- Countries Section -->
+        <div class="category-section" id="countries-sec">
+            <h2 class="cat-title"><i class="fas fa-flag text-primary"></i> Negara (Countries)</h2>
+            <div class="row" id="countries-list"></div>
+        </div>
+
+        <!-- Animals Section -->
+        <div class="category-section" id="animals-sec">
+            <h2 class="cat-title"><i class="fas fa-paw text-success"></i> Hewan (Animals)</h2>
+            <div class="row" id="animals-list"></div>
+        </div>
+
+        <!-- Objects Section -->
+        <div class="category-section" id="objects-sec">
+            <h2 class="cat-title"><i class="fas fa-cube text-warning"></i> Benda (Objects)</h2>
+            <div class="row" id="objects-list"></div>
+        </div>
+    </div>
+
+    <!-- Floating Buttons -->
+    <a href="javascript:window.print()" class="print-btn">
+        <i class="fas fa-print"></i> Cetak PDF
+    </a>
+
+    <a href="settings.html" class="back-fab" title="Kembali ke Pengaturan">
+        <i class="fas fa-arrow-left"></i>
+    </a>
+
+    <!-- Load Data Files -->
+    <script src="../js/data-countries.js"></script>
+    <script src="../js/data-animals.js"></script>
+    <script src="../js/data-objects.js"></script>
+
+    <script>
+        // Render Function
+        function renderCategory(data, containerId) {
+            const container = document.getElementById(containerId);
+            const grouped = { 1: [], 2: [], 3: [] };
+
+            // Group by level
+            data.forEach(item => {
+                if (grouped[item.level]) grouped[item.level].push(item);
+            });
+
+            // Create HTML
+            let html = '';
+            for (let i = 1; i <= 3; i++) {
+                const levelColor = i === 1 ? 'bg-easy' : (i === 2 ? 'bg-medium' : 'bg-hard');
+                const levelName = i === 1 ? 'Mudah' : (i === 2 ? 'Sedang' : 'Sulit');
+
+                html += `
+                    <div class="col-md-4 mb-4">
+                        <div class="card h-100 border-0 shadow-sm">
+                            <div class="card-header bg-white border-bottom-0 pt-3">
+                                <span class="level-badge ${levelColor}">Level ${i} - ${levelName}</span>
+                            </div>
+                            <div class="card-body">
+                `;
+
+                grouped[i].forEach(word => {
+                    html += `
+                        <div class="word-item">
+                            <span class="word-en">${word.name}</span>
+                            <span class="word-id">${word.indonesian}</span>
+                        </div>
+                    `;
+                });
+
+                html += `
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+            container.innerHTML = html;
+        }
+
+        // Initialize
+        window.onload = function () {
+            // Check if data loaded correctly
+            if (typeof countriesData !== 'undefined') renderCategory(countriesData, 'countries-list');
+            if (typeof animalsData !== 'undefined') renderCategory(animalsData, 'animals-list');
+            if (typeof objectsData !== 'undefined') renderCategory(objectsData, 'objects-list');
+        };
+    </script>
+</body>
+
+</html>

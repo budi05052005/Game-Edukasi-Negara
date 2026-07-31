@@ -1,0 +1,901 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menu Utama - Word Quest</title>
+
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Google Fonts - Poppins -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            overflow-x: hidden;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem 1rem;
+        }
+
+        /* Animated Background Stars */
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .star {
+            position: absolute;
+            width: 3px;
+            height: 3px;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle 3s ease-in-out infinite;
+        }
+
+        @keyframes twinkle {
+
+            0%,
+            100% {
+                opacity: 0.3;
+                transform: scale(1);
+            }
+
+            50% {
+                opacity: 1;
+                transform: scale(1.5);
+            }
+        }
+
+        .main-container {
+            position: relative;
+            z-index: 10;
+            max-width: 600px;
+            width: 100%;
+            animation: fadeInScale 0.8s ease-out;
+        }
+
+        /* Header Section */
+        .header-section {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .logo-main {
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 1.5rem;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            border-radius: 30px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            animation: bounce 2s ease-in-out infinite;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .logo-main::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            animation: shine 3s linear infinite;
+        }
+
+        .logo-main i {
+            font-size: 4rem;
+            color: white;
+            z-index: 1;
+        }
+
+        .main-title {
+            font-size: 3.5rem;
+            font-weight: 900;
+            color: white;
+            text-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+            margin-bottom: 0.5rem;
+            letter-spacing: 2px;
+        }
+
+        .main-subtitle {
+            font-size: 1.1rem;
+            color: rgba(255, 255, 255, 0.9);
+            font-weight: 400;
+        }
+
+        /* Score Display */
+        .score-display {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(20px);
+            border-radius: 20px;
+            padding: 1rem 2rem;
+            margin-bottom: 2rem;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            animation: slideInDown 0.8s ease-out 0.3s backwards;
+        }
+
+        .score-item {
+            text-align: center;
+        }
+
+        .score-label {
+            font-size: 0.85rem;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 0.3rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .score-value {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: #FFD700;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Menu Buttons */
+        .menu-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .menu-btn {
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(20px);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 20px;
+            padding: 1.5rem 2rem;
+            color: white;
+            font-size: 1.2rem;
+            font-weight: 700;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            position: relative;
+            overflow: hidden;
+            animation: slideInLeft 0.6s ease-out backwards;
+        }
+
+        .menu-btn:nth-child(1) {
+            animation-delay: 0.4s;
+        }
+
+        .menu-btn:nth-child(2) {
+            animation-delay: 0.5s;
+        }
+
+        .menu-btn:nth-child(3) {
+            animation-delay: 0.6s;
+        }
+
+        .menu-btn:nth-child(4) {
+            animation-delay: 0.7s;
+        }
+
+        .menu-btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.2);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s ease, height 0.6s ease;
+        }
+
+        .menu-btn:hover::before {
+            width: 400px;
+            height: 400px;
+        }
+
+        .menu-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+            border-color: white;
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .menu-btn:active {
+            transform: translateY(-2px);
+        }
+
+        .btn-content {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            z-index: 1;
+        }
+
+        .btn-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            border-radius: 15px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.5rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn-text {
+            text-align: left;
+        }
+
+        .btn-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            display: block;
+            margin-bottom: 0.2rem;
+        }
+
+        .btn-desc {
+            font-size: 0.85rem;
+            opacity: 0.9;
+            font-weight: 400;
+        }
+
+        .btn-arrow {
+            font-size: 1.5rem;
+            z-index: 1;
+            transition: transform 0.3s ease;
+        }
+
+        .menu-btn:hover .btn-arrow {
+            transform: translateX(10px);
+        }
+
+        /* Primary Button (Mulai) */
+        .menu-btn.primary {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            border: none;
+            box-shadow: 0 15px 40px rgba(245, 87, 108, 0.5);
+        }
+
+        .menu-btn.primary:hover {
+            background: linear-gradient(135deg, #f5576c 0%, #f093fb 100%);
+            box-shadow: 0 20px 50px rgba(245, 87, 108, 0.6);
+        }
+
+        .menu-btn.primary .btn-icon {
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        /* Secondary Buttons Row */
+        .secondary-buttons {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-top: 1rem;
+            animation: slideInUp 0.8s ease-out 0.8s backwards;
+        }
+
+        .small-btn {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(20px);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 15px;
+            padding: 1rem;
+            color: white;
+            font-size: 1rem;
+            font-weight: 600;
+            text-decoration: none;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .small-btn:hover {
+            background: rgba(255, 255, 255, 0.25);
+            transform: translateY(-5px);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .small-btn i {
+            font-size: 2rem;
+        }
+
+        .small-btn.danger:hover {
+            background: rgba(231, 76, 60, 0.3);
+            border-color: #e74c3c;
+        }
+
+        /* Footer */
+        .footer-text {
+            text-align: center;
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 0.85rem;
+            margin-top: 2rem;
+            animation: fadeIn 1s ease-out 1s backwards;
+        }
+
+        /* Animations */
+        @keyframes fadeInScale {
+            from {
+                opacity: 0;
+                transform: scale(0.9);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        @keyframes slideInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes bounce {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        @keyframes shine {
+            0% {
+                transform: translateX(-100%) translateY(-100%) rotate(45deg);
+            }
+
+            100% {
+                transform: translateX(100%) translateY(100%) rotate(45deg);
+            }
+        }
+
+        /* ============================================
+           RESPONSIVE - ANAK-ANAK SEMUA PERANGKAT
+           ============================================ */
+
+        @media (max-width: 768px) {
+            body { padding: 1.25rem 1rem; }
+
+            .main-title { font-size: 2.5rem; }
+
+            .logo-main { width: 90px; height: 90px; border-radius: 22px; }
+            .logo-main i { font-size: 3rem; }
+
+            .header-section { margin-bottom: 2rem; }
+
+            .menu-btn { padding: 1.2rem 1.5rem; }
+            .btn-title { font-size: 1.1rem; }
+            .btn-desc { font-size: 0.8rem; }
+
+            .score-value { font-size: 1.5rem; }
+        }
+
+        @media (max-width: 480px) {
+            body { padding: 1rem 0.75rem; }
+
+            .main-container { padding: 0; }
+
+            .main-title { font-size: 1.9rem; letter-spacing: 1px; }
+            .main-subtitle { font-size: 0.9rem; }
+
+            .logo-main { width: 80px; height: 80px; border-radius: 18px; margin-bottom: 1rem; }
+            .logo-main i { font-size: 2.5rem; }
+
+            .header-section { margin-bottom: 1.5rem; }
+
+            /* Score box horizontal */
+            .score-display {
+                padding: 0.75rem 1rem;
+                margin-bottom: 1.5rem;
+            }
+            .score-value { font-size: 1.3rem; }
+            .score-label { font-size: 0.75rem; }
+
+            .menu-buttons { gap: 0.75rem; }
+
+            .menu-btn {
+                padding: 1rem 1.2rem;
+                border-radius: 15px;
+            }
+
+            .btn-icon { width: 42px; height: 42px; font-size: 1.2rem; border-radius: 12px; }
+            .btn-title { font-size: 1rem; }
+            .btn-desc { font-size: 0.78rem; }
+
+            .secondary-buttons {
+                grid-template-columns: 1fr 1fr;
+                gap: 0.75rem;
+                margin-top: 0.75rem;
+            }
+            .small-btn { padding: 0.85rem; border-radius: 12px; }
+            .small-btn i { font-size: 1.6rem; }
+            .small-btn span { font-size: 0.85rem; }
+
+            .footer-text { margin-top: 1.5rem; font-size: 0.78rem; }
+        }
+
+        @media (max-width: 360px) {
+            .main-title { font-size: 1.6rem; }
+            .menu-btn { padding: 0.85rem 1rem; }
+            .btn-title { font-size: 0.95rem; }
+            .btn-icon { width: 38px; height: 38px; font-size: 1.1rem; }
+            .secondary-buttons { gap: 0.5rem; }
+            .small-btn { padding: 0.7rem; }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Animated Stars Background -->
+    <div class="stars" id="stars"></div>
+
+    <!-- Main Container -->
+    <div class="main-container">
+        <!-- Header -->
+        <div class="header-section">
+            <div class="logo-main">
+                <i class="fas fa-globe-americas"></i>
+            </div>
+            <h1 class="main-title">Word Quest</h1>
+            <p class="main-subtitle">Asah Kemampuan Bahasa Inggrismu!</p>
+        </div>
+
+        <!-- Score Display -->
+        <div class="score-display">
+            <div class="score-item">
+                <div class="score-label">Total Poin</div>
+                <div class="score-value" id="totalScore">0</div>
+            </div>
+            <div class="score-item">
+                <div class="score-label">Level</div>
+                <div class="score-value" id="currentLevel">1</div>
+            </div>
+            <div class="score-item">
+                <div class="score-label">Bintang</div>
+                <div class="score-value">⭐ <span id="totalStars">0</span></div>
+            </div>
+        </div>
+
+        <!-- Main Menu Buttons -->
+        <div class="menu-buttons">
+            <!-- Mulai Button (Primary) -->
+            <a href="category-selection.html" class="menu-btn primary">
+                <div class="btn-content">
+                    <div class="btn-icon">
+                        <i class="fas fa-play"></i>
+                    </div>
+                    <div class="btn-text">
+                        <span class="btn-title">Mulai Bermain</span>
+                        <span class="btn-desc">Pilih kategori dan mulai petualangan!</span>
+                    </div>
+                </div>
+                <i class="fas fa-chevron-right btn-arrow"></i>
+            </a>
+
+            <!-- Papan Skor Button -->
+            <a href="scoreboard.html" class="menu-btn">
+                <div class="btn-content">
+                    <div class="btn-icon">
+                        <i class="fas fa-trophy"></i>
+                    </div>
+                    <div class="btn-text">
+                        <span class="btn-title">Papan Skor</span>
+                        <span class="btn-desc">Lihat pencapaian terbaikmu</span>
+                    </div>
+                </div>
+                <i class="fas fa-chevron-right btn-arrow"></i>
+            </a>
+
+            <!-- Pengaturan Button -->
+            <a href="settings.html" class="menu-btn">
+                <div class="btn-content">
+                    <div class="btn-icon">
+                        <i class="fas fa-cog"></i>
+                    </div>
+                    <div class="btn-text">
+                        <span class="btn-title">Pengaturan</span>
+                        <span class="btn-desc">Atur suara, bahasa, dan lainnya</span>
+                    </div>
+                </div>
+                <i class="fas fa-chevron-right btn-arrow"></i>
+            </a>
+        </div>
+
+        <!-- Secondary Buttons -->
+        <div class="secondary-buttons">
+            <a href="developer.html" class="small-btn">
+                <i class="fas fa-info-circle"></i>
+                <span>Tentang</span>
+            </a>
+            <a href="#" class="small-btn danger" onclick="confirmExit(); return false;">
+                <i class="fas fa-sign-out-alt"></i>
+                <span>Keluar</span>
+            </a>
+        </div>
+
+        <!-- Footer -->
+        <p class="footer-text">
+            © 2026 Word Quest | Belajar Sambil Bermain
+        </p>
+    </div>
+
+    <!-- Mute Button -->
+    <button id="muteBtn"
+        style="position: fixed; top: 2rem; right: 2rem; z-index: 1000; background: rgba(255,255,255,0.2); border: 2px solid rgba(255,255,255,0.3); border-radius: 50%; width: 60px; height: 60px; color: white; cursor: pointer; backdrop-filter: blur(10px); transition: all 0.3s ease; box-shadow: 0 5px 15px rgba(0,0,0,0.2);">
+        <i class="fas fa-volume-up" id="muteIcon" style="font-size: 1.5rem;"></i>
+    </button>
+
+    <!-- Bootstrap 5 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Main Script -->
+    <script>
+        // ==================== WEB AUDIO API BACKGROUND MUSIC ====================
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        const audioContext = new AudioContext();
+        let isMuted = false;
+        let masterGain = null;
+        let musicInterval = null;
+
+        // Cheerful looping melody
+        function playMenuMusic() {
+            if (isMuted) return;
+
+            // Extended happy melody - will loop
+            const melody = [
+                // Phrase 1: C-E-G-A-G-E
+                { freq: 523.25, time: 0, duration: 0.4 },     // C5
+                { freq: 659.25, time: 0.4, duration: 0.4 },   // E5
+                { freq: 783.99, time: 0.8, duration: 0.4 },   // G5
+                { freq: 880.00, time: 1.2, duration: 0.4 },   // A5
+                { freq: 783.99, time: 1.6, duration: 0.4 },   // G5
+                { freq: 659.25, time: 2.0, duration: 0.6 },   // E5
+
+                // Phrase 2: D-F-A-G-F-D
+                { freq: 587.33, time: 2.8, duration: 0.4 },   // D5
+                { freq: 698.46, time: 3.2, duration: 0.4 },   // F5
+                { freq: 880.00, time: 3.6, duration: 0.4 },   // A5
+                { freq: 783.99, time: 4.0, duration: 0.4 },   // G5
+                { freq: 698.46, time: 4.4, duration: 0.4 },   // F5
+                { freq: 587.33, time: 4.8, duration: 0.6 },   // D5
+
+                // Phrase 3: E-G-C6-B-A-G
+                { freq: 659.25, time: 5.6, duration: 0.4 },   // E5
+                { freq: 783.99, time: 6.0, duration: 0.4 },   // G5
+                { freq: 1046.50, time: 6.4, duration: 0.4 },  // C6
+                { freq: 987.77, time: 6.8, duration: 0.4 },   // B5
+                { freq: 880.00, time: 7.2, duration: 0.4 },   // A5
+                { freq: 783.99, time: 7.6, duration: 0.6 },   // G5
+
+                // Phrase 4: F-A-C6-E6-D6-C6 (ending flourish)
+                { freq: 698.46, time: 8.4, duration: 0.3 },   // F5
+                { freq: 880.00, time: 8.7, duration: 0.3 },   // A5
+                { freq: 1046.50, time: 9.0, duration: 0.3 },  // C6
+                { freq: 1318.51, time: 9.3, duration: 0.3 },  // E6
+                { freq: 1174.66, time: 9.6, duration: 0.3 },  // D6
+                { freq: 1046.50, time: 9.9, duration: 0.8 }   // C6 (ending)
+            ];
+
+            // Create master gain for volume control
+            if (!masterGain) {
+                masterGain = audioContext.createGain();
+                masterGain.connect(audioContext.destination);
+
+                // Get volume from settings
+                const settings = JSON.parse(localStorage.getItem('gameSettings')) || { musicVolume: 50 };
+                const musicVolume = (settings.musicVolume / 100) * 0.3; // Base volume 0.3 scaled by setting
+
+                masterGain.gain.value = musicVolume;
+            }
+
+            // Play melody notes
+            melody.forEach(note => {
+                const oscillator = audioContext.createOscillator();
+                const gainNode = audioContext.createGain();
+
+                oscillator.connect(gainNode);
+                gainNode.connect(masterGain);
+
+                oscillator.frequency.value = note.freq;
+                oscillator.type = 'triangle'; // Warmer sound
+
+                const startTime = audioContext.currentTime + note.time;
+                gainNode.gain.setValueAtTime(0.25, startTime);
+                gainNode.gain.exponentialRampToValueAtTime(0.01, startTime + note.duration);
+
+                oscillator.start(startTime);
+                oscillator.stop(startTime + note.duration);
+            });
+
+            // Add bass line for depth
+            const bassLine = [
+                { freq: 130.81, time: 0, duration: 1.4 },     // C3
+                { freq: 146.83, time: 1.4, duration: 1.4 },   // D3
+                { freq: 164.81, time: 2.8, duration: 1.4 },   // E3
+                { freq: 196.00, time: 4.2, duration: 1.4 },   // G3
+                { freq: 174.61, time: 5.6, duration: 1.4 },   // F3
+                { freq: 196.00, time: 7.0, duration: 1.4 },   // G3
+                { freq: 130.81, time: 8.4, duration: 2.3 }    // C3
+            ];
+
+            bassLine.forEach(note => {
+                const oscillator = audioContext.createOscillator();
+                const gainNode = audioContext.createGain();
+
+                oscillator.connect(gainNode);
+                gainNode.connect(masterGain);
+
+                oscillator.frequency.value = note.freq;
+                oscillator.type = 'sine'; // Deep bass
+
+                const startTime = audioContext.currentTime + note.time;
+                gainNode.gain.setValueAtTime(0.12, startTime);
+                gainNode.gain.exponentialRampToValueAtTime(0.01, startTime + note.duration);
+
+                oscillator.start(startTime);
+                oscillator.stop(startTime + note.duration);
+            });
+
+            // Add some percussion (white noise burst)
+            const percussionTimes = [0, 0.8, 1.6, 2.4, 3.2, 4.0, 4.8, 5.6, 6.4, 7.2, 8.0, 8.8, 9.6];
+            percussionTimes.forEach(time => {
+                const bufferSize = audioContext.sampleRate * 0.05; // 50ms
+                const buffer = audioContext.createBuffer(1, bufferSize, audioContext.sampleRate);
+                const data = buffer.getChannelData(0);
+
+                for (let i = 0; i < bufferSize; i++) {
+                    data[i] = Math.random() * 2 - 1;
+                }
+
+                const noise = audioContext.createBufferSource();
+                const noiseGain = audioContext.createGain();
+
+                noise.buffer = buffer;
+                noise.connect(noiseGain);
+                noiseGain.connect(masterGain);
+
+                const startTime = audioContext.currentTime + time;
+                noiseGain.gain.setValueAtTime(0.08, startTime);
+                noiseGain.gain.exponentialRampToValueAtTime(0.01, startTime + 0.05);
+
+                noise.start(startTime);
+            });
+        }
+
+        // Toggle mute
+        function toggleMute() {
+            isMuted = !isMuted;
+            const muteIcon = document.getElementById('muteIcon');
+            const muteBtn = document.getElementById('muteBtn');
+
+            if (isMuted) {
+                muteIcon.className = 'fas fa-volume-mute';
+                muteBtn.style.background = 'rgba(255,99,71,0.3)';
+                if (masterGain) {
+                    masterGain.gain.value = 0;
+                }
+                if (musicInterval) {
+                    clearInterval(musicInterval);
+                    musicInterval = null;
+                }
+            } else {
+                muteIcon.className = 'fas fa-volume-up';
+                muteBtn.style.background = 'rgba(255,255,255,0.2)';
+                if (masterGain) {
+                    masterGain.gain.value = 0.15;
+                }
+                startMusicLoop();
+            }
+        }
+
+        // Start music loop
+        function startMusicLoop() {
+            if (musicInterval) return; // Already looping
+
+            playMenuMusic(); // Play immediately
+            musicInterval = setInterval(() => {
+                if (!isMuted) {
+                    playMenuMusic();
+                }
+            }, 11000); // Loop every 11 seconds
+        }
+
+        // Mute button hover effect
+        document.getElementById('muteBtn').addEventListener('mouseenter', function () {
+            this.style.transform = 'scale(1.1)';
+            this.style.background = 'rgba(255,255,255,0.3)';
+        });
+
+        document.getElementById('muteBtn').addEventListener('mouseleave', function () {
+            this.style.transform = 'scale(1)';
+            if (!isMuted) {
+                this.style.background = 'rgba(255,255,255,0.2)';
+            }
+        });
+
+        document.getElementById('muteBtn').addEventListener('click', function (e) {
+            e.preventDefault();
+            toggleMute();
+        });
+
+        // ==================== ORIGINAL FUNCTIONS ====================
+        // Generate animated stars
+        function generateStars() {
+            const starsContainer = document.getElementById('stars');
+            const starCount = 50;
+
+            for (let i = 0; i < starCount; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 100 + '%';
+                star.style.animationDelay = Math.random() * 3 + 's';
+                starsContainer.appendChild(star);
+            }
+        }
+
+        // Load score from localStorage
+        function loadScore() {
+            const scores = JSON.parse(localStorage.getItem('scores')) || {
+                total: 0,
+                stars: 0,
+                level: 1
+            };
+
+            document.getElementById('totalScore').textContent = scores.total || 0;
+            document.getElementById('totalStars').textContent = scores.stars || 0;
+            document.getElementById('currentLevel').textContent = scores.level || 1;
+        }
+
+        // Show about dialog
+        function showAbout() {
+            alert('Word Quest v1.0\n\nGame Edukasi Membentuk Kata Berbasis Warna\n\nDikembangkan untuk meningkatkan kemampuan bahasa Inggris siswa melalui permainan interaktif yang menyenangkan!\n\n© 2026 Word Quest');
+        }
+
+        // Confirm exit
+        function confirmExit() {
+            if (confirm('Apakah Anda yakin ingin keluar dari aplikasi?')) {
+                // Stop music
+                if (musicInterval) clearInterval(musicInterval);
+
+                // Close window or redirect
+                window.close();
+                // If can't close, redirect to blank
+                if (!window.closed) {
+                    window.location.href = 'about:blank';
+                }
+            }
+        }
+
+        // Play button click sound
+        function playClickSound() {
+            if (isMuted) return;
+
+            const oscillator = audioContext.createOscillator();
+            const gainNode = audioContext.createGain();
+
+            oscillator.connect(gainNode);
+            gainNode.connect(audioContext.destination);
+
+            oscillator.frequency.value = 800;
+            oscillator.type = 'sine';
+
+            // Get SFX volume
+            const settings = JSON.parse(localStorage.getItem('gameSettings')) || { sfxVolume: 80 };
+            const sfxVolume = (settings.sfxVolume / 100) * 0.3; // Base volume 0.3
+
+            gainNode.gain.setValueAtTime(sfxVolume, audioContext.currentTime);
+            gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.1);
+
+            oscillator.start(audioContext.currentTime);
+            oscillator.stop(audioContext.currentTime + 0.1);
+        }
+
+        // Add click sound to all buttons
+        document.querySelectorAll('.menu-btn, .small-btn').forEach(btn => {
+            btn.addEventListener('click', playClickSound);
+        });
+
+        // Initialize
+        window.addEventListener('load', function () {
+            generateStars();
+            loadScore();
+
+            // Start background music
+            audioContext.resume().then(() => {
+                startMusicLoop();
+            });
+        });
+
+        // Add keyboard navigation
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Enter' || e.key === ' ') {
+                const firstBtn = document.querySelector('.menu-btn.primary');
+                if (firstBtn) firstBtn.click();
+            } else if (e.key === 'm' || e.key === 'M') {
+                toggleMute(); // Press 'M' to mute/unmute
+            }
+        });
+    </script>
+</body>
+
+</html>

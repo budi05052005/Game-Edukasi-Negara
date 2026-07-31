@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pilih Level - Word Quest</title>
+
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Google Fonts - Poppins -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 2rem 1rem;
+            overflow-x: hidden;
+        }
+
+        .navbar-custom {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(20px);
+            border-radius: 20px;
+            padding: 1rem 1.5rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            animation: slideInDown 0.6s ease-out;
+        }
+
+        .back-btn {
+            background: rgba(255, 255, 255, 0.2);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            color: white;
+            padding: 0.6rem 1.2rem;
+            border-radius: 15px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .back-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateX(-5px);
+            color: white;
+        }
+
+        .page-title {
+            color: white;
+            font-size: 2rem;
+            font-weight: 800;
+            text-align: center;
+            margin: 0;
+            text-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+        }
+
+        .container-main {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        /* Category Header */
+        .category-header {
+            text-align: center;
+            margin-bottom: 3rem;
+            animation: fadeIn 0.8s ease-out 0.2s backwards;
+        }
+
+        .category-icon-large {
+            width: 100px;
+            height: 100px;
+            margin: 0 auto 1rem;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            border-radius: 25px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 15px 40px rgba(245, 87, 108, 0.4);
+            animation: bounce 2s ease-in-out infinite;
+        }
+
+        .category-icon-large i {
+            font-size: 3rem;
+            color: white;
+        }
+
+        .category-name {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: white;
+            margin-bottom: 0.5rem;
+            text-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+        }
+
+        .category-description {
+            font-size: 1.1rem;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        /* Level Cards */
+        .levels-container {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .level-card {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(20px);
+            border: 3px solid rgba(255, 255, 255, 0.2);
+            border-radius: 25px;
+            padding: 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1.5rem;
+            transition: all 0.4s ease;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+            text-decoration: none;
+            color: white;
+            position: relative;
+            overflow: hidden;
+            animation: slideInLeft 0.6s ease-out backwards;
+            cursor: pointer;
+        }
+
+        .level-card:nth-child(1) {
+            animation-delay: 0.3s;
+        }
+
+        .level-card:nth-child(2) {
+            animation-delay: 0.4s;
+        }
+
+        .level-card:nth-child(3) {
+            animation-delay: 0.5s;
+        }
+
+        .level-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .level-card:hover::before {
+            left: 100%;
+        }
+
+        .level-card:hover {
+            transform: translateX(10px) scale(1.02);
+            border-color: white;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+        }
+
+        .level-card.locked {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .level-card.locked:hover {
+            transform: none;
+            border-color: rgba(255, 255, 255, 0.2);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        .level-number {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            border-radius: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 2.5rem;
+            font-weight: 900;
+            flex-shrink: 0;
+            box-shadow: 0 10px 30px rgba(245, 87, 108, 0.4);
+            position: relative;
+        }
+
+        .level-card.easy .level-number {
+            background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+            box-shadow: 0 10px 30px rgba(67, 233, 123, 0.4);
+        }
+
+        .level-card.medium .level-number {
+            background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+            box-shadow: 0 10px 30px rgba(250, 112, 154, 0.4);
+        }
+
+        .level-card.hard .level-number {
+            background: linear-gradient(135deg, #ff6b6b 0%, #ee5a6f 100%);
+            box-shadow: 0 10px 30px rgba(255, 107, 107, 0.4);
+        }
+
+        .level-card.locked .level-number {
+            background: linear-gradient(135deg, #636e72 0%, #b2bec3 100%);
+            box-shadow: 0 10px 30px rgba(99, 110, 114, 0.4);
+        }
+
+        .level-info {
+            flex-grow: 1;
+        }
+
+        .level-title {
+            font-size: 1.8rem;
+            font-weight: 800;
+            margin-bottom: 0.3rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .difficulty-badge {
+            font-size: 0.8rem;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .difficulty-badge.easy {
+            background: rgba(67, 233, 123, 0.3);
+            color: #43e97b;
+        }
+
+        .difficulty-badge.medium {
+            background: rgba(250, 112, 154, 0.3);
+            color: #fa709a;
+        }
+
+        .difficulty-badge.hard {
+            background: rgba(255, 107, 107, 0.3);
+            color: #ff6b6b;
+        }
+
+        .level-description {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 1rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .level-stats {
+            display: flex;
+            gap: 2rem;
+            font-size: 0.9rem;
+        }
+
+        .stat {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .stat i {
+            color: #FFD700;
+        }
+
+        .level-action {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .stars-display {
+            display: flex;
+            gap: 0.3rem;
+            font-size: 1.5rem;
+        }
+
+        .star {
+            color: #FFD700;
+        }
+
+        .star.empty {
+            color: rgba(255, 255, 255, 0.3);
+        }
+
+        .play-icon {
+            width: 60px;
+            height: 60px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .level-card.easy .play-icon {
+            color: #43e97b;
+        }
+
+        .level-card.medium .play-icon {
+            color: #fa709a;
+        }
+
+        .level-card.hard .play-icon {
+            color: #ff6b6b;
+        }
+
+        .level-card.locked .play-icon {
+            background: rgba(255, 255, 255, 0.3);
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .level-card:hover .play-icon {
+            transform: scale(1.2);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .lock-icon {
+            font-size: 2rem;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        /* Progress Summary */
+        .progress-summary {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            border-radius: 20px;
+            padding: 1.5rem;
+            margin-top: 2rem;
+            animation: slideInUp 0.8s ease-out 0.6s backwards;
+        }
+
+        .progress-summary h3 {
+            color: white;
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+
+        .progress-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+        }
+
+        .progress-item {
+            text-align: center;
+            padding: 1rem;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+        }
+
+        .progress-label {
+            font-size: 0.8rem;
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 0.5rem;
+        }
+
+        .progress-value {
+            font-size: 2rem;
+            font-weight: 800;
+            color: #FFD700;
+        }
+
+        /* Animations */
+        @keyframes slideInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes bounce {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        /* ============================================
+           RESPONSIVE - ANAK-ANAK SEMUA PERANGKAT
+           ============================================ */
+
+        /* Tablet (768px) */
+        @media (max-width: 768px) {
+            body { padding: 1rem; }
+
+            .navbar-custom { padding: 0.75rem 1rem; margin-bottom: 1.25rem; }
+
+            .page-title { font-size: 1.5rem; }
+
+            .category-name { font-size: 1.8rem; }
+
+            .category-icon-large { width: 80px; height: 80px; border-radius: 20px; }
+            .category-icon-large i { font-size: 2.5rem; }
+
+            .category-header { margin-bottom: 1.5rem; }
+
+            /* Level cards jadi grid di tablet */
+            .levels-container {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 1rem;
+            }
+
+            .level-card {
+                flex-direction: column;
+                text-align: center;
+                padding: 1.25rem;
+            }
+
+            .level-title { justify-content: center; font-size: 1.4rem; }
+            .level-stats { justify-content: center; flex-wrap: wrap; gap: 1rem; }
+
+            .progress-grid { grid-template-columns: 1fr 1fr 1fr; gap: 0.75rem; }
+            .progress-value { font-size: 1.5rem; }
+        }
+
+        /* HP (480px) */
+        @media (max-width: 480px) {
+            body { padding: 0.75rem 0.5rem; }
+
+            .navbar-custom { padding: 0.6rem 0.85rem; border-radius: 14px; }
+
+            .back-btn { padding: 0.45rem 0.7rem; font-size: 0.85rem; }
+            .back-btn span { display: none; }
+
+            .page-title { font-size: 1.2rem; }
+
+            .category-icon-large { width: 70px; height: 70px; }
+            .category-icon-large i { font-size: 2rem; }
+
+            .category-name { font-size: 1.5rem; }
+            .category-description { font-size: 0.9rem; }
+
+            /* Level cards 1 kolom di HP */
+            .levels-container {
+                grid-template-columns: 1fr;
+                gap: 0.85rem;
+            }
+
+            .level-card { padding: 1rem 1.25rem; border-radius: 18px; }
+
+            .level-number { width: 60px; height: 60px; font-size: 2rem; border-radius: 15px; }
+
+            .level-title { font-size: 1.25rem; flex-direction: column; gap: 0.3rem; }
+
+            .level-description { font-size: 0.9rem; }
+
+            .level-stats { gap: 0.75rem; font-size: 0.85rem; }
+
+            .play-icon { width: 50px; height: 50px; font-size: 1.2rem; }
+
+            .progress-grid { grid-template-columns: 1fr 1fr 1fr; gap: 0.5rem; }
+            .progress-item { padding: 0.75rem; }
+            .progress-value { font-size: 1.3rem; }
+
+            .progress-summary { margin-top: 1.25rem; padding: 1rem; border-radius: 15px; }
+        }
+
+        /* HP mungil (360px) */
+        @media (max-width: 360px) {
+            .level-card { padding: 0.85rem 1rem; }
+            .level-number { width: 52px; height: 52px; font-size: 1.8rem; }
+            .level-title { font-size: 1.1rem; }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navigation Bar -->
+    <div class="navbar-custom">
+        <div class="d-flex justify-content-between align-items-center">
+            <a href="category-selection.html" class="back-btn">
+                <i class="fas fa-arrow-left"></i>
+                <span>Kembali</span>
+            </a>
+            <h1 class="page-title" id="categoryTitle">Pilih Level</h1>
+            <div style="width: 110px;"></div>
+        </div>
+    </div>
+
+    <!-- Main Container -->
+    <div class="container-main">
+        <!-- Category Header -->
+        <div class="category-header">
+            <div class="category-icon-large" id="categoryIcon">
+                <i class="fas fa-flag"></i>
+            </div>
+            <h2 class="category-name" id="categoryName">Negara</h2>
+            <p class="category-description" id="categoryDesc">Pilih level kesulitan untuk memulai!</p>
+        </div>
+
+        <!-- Levels Container -->
+        <div class="levels-container">
+            <!-- Level 1 - Easy -->
+            <a href="#" class="level-card easy" data-level="1" id="level1">
+                <div class="level-number">1</div>
+                <div class="level-info">
+                    <div class="level-title">
+                        Level Mudah
+                        <span class="difficulty-badge easy">Easy</span>
+                    </div>
+                    <p class="level-description">Kata pendek 4-6 huruf • Sempurna untuk pemula</p>
+                    <div class="level-stats">
+                        <div class="stat">
+                            <i class="fas fa-question-circle"></i>
+                            <span>10 Soal</span>
+                        </div>
+                        <div class="stat">
+                            <i class="fas fa-trophy"></i>
+                            <span id="score1">Skor: 0</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="level-action">
+                    <div class="stars-display" id="stars1">
+                        <span class="star empty">★</span>
+                        <span class="star empty">★</span>
+                        <span class="star empty">★</span>
+                    </div>
+                    <div class="play-icon">
+                        <i class="fas fa-play"></i>
+                    </div>
+                </div>
+            </a>
+
+            <!-- Level 2 - Medium -->
+            <a href="#" class="level-card medium" data-level="2" id="level2">
+                <div class="level-number">2</div>
+                <div class="level-info">
+                    <div class="level-title">
+                        Level Sedang
+                        <span class="difficulty-badge medium">Medium</span>
+                    </div>
+                    <p class="level-description">Kata sedang 7-9 huruf • Tantangan lebih besar</p>
+                    <div class="level-stats">
+                        <div class="stat">
+                            <i class="fas fa-question-circle"></i>
+                            <span>10 Soal</span>
+                        </div>
+                        <div class="stat">
+                            <i class="fas fa-trophy"></i>
+                            <span id="score2">Skor: 0</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="level-action">
+                    <div class="stars-display" id="stars2">
+                        <span class="star empty">★</span>
+                        <span class="star empty">★</span>
+                        <span class="star empty">★</span>
+                    </div>
+                    <div class="play-icon">
+                        <i class="fas fa-play"></i>
+                    </div>
+                </div>
+            </a>
+
+            <!-- Level 3 - Hard -->
+            <a href="#" class="level-card hard" data-level="3" id="level3">
+                <div class="level-number">3</div>
+                <div class="level-info">
+                    <div class="level-title">
+                        Level Sulit
+                        <span class="difficulty-badge hard">Hard</span>
+                    </div>
+                    <p class="level-description">Kata panjang 10+ huruf • Untuk yang ahli!</p>
+                    <div class="level-stats">
+                        <div class="stat">
+                            <i class="fas fa-question-circle"></i>
+                            <span>10 Soal</span>
+                        </div>
+                        <div class="stat">
+                            <i class="fas fa-trophy"></i>
+                            <span id="score3">Skor: 0</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="level-action">
+                    <div class="stars-display" id="stars3">
+                        <span class="star empty">★</span>
+                        <span class="star empty">★</span>
+                        <span class="star empty">★</span>
+                    </div>
+                    <div class="play-icon">
+                        <i class="fas fa-play"></i>
+                    </div>
+                </div>
+            </a>
+        </div>
+
+        <!-- Progress Summary -->
+        <div class="progress-summary">
+            <h3><i class="fas fa-chart-line"></i> Ringkasan Progress</h3>
+            <div class="progress-grid">
+                <div class="progress-item">
+                    <div class="progress-label">Total Skor</div>
+                    <div class="progress-value" id="totalScore">0</div>
+                </div>
+                <div class="progress-item">
+                    <div class="progress-label">Level Selesai</div>
+                    <div class="progress-value" id="completedLevels">0/3</div>
+                </div>
+                <div class="progress-item">
+                    <div class="progress-label">Total Bintang</div>
+                    <div class="progress-value" id="totalStars">0/9</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap 5 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Main Script -->
+    <script>
+        // Get category from URL parameter
+        const urlParams = new URLSearchParams(window.location.search);
+        const category = urlParams.get('category') || localStorage.getItem('selectedCategory') || 'countries';
+
+        // Category configurations
+        const categoryConfig = {
+            countries: {
+                name: 'Negara',
+                icon: 'fa-flag',
+                description: 'Pelajari nama-nama negara di seluruh dunia!',
+                gameFile: 'game-countries.html'
+            },
+            animals: {
+                name: 'Hewan',
+                icon: 'fa-paw',
+                description: 'Kenali berbagai jenis hewan dalam bahasa Inggris!',
+                gameFile: 'game-animals.html'
+            },
+            objects: {
+                name: 'Benda',
+                icon: 'fa-cube',
+                description: 'Belajar nama benda-benda di sekitar kita!',
+                gameFile: 'game-objects.html'
+            }
+        };
+
+        // Initialize page with category
+        function initializePage() {
+            const config = categoryConfig[category];
+            if (!config) return;
+
+            document.getElementById('categoryName').textContent = config.name;
+            document.getElementById('categoryDesc').textContent = config.description;
+            document.getElementById('categoryIcon').querySelector('i').className = `fas ${config.icon}`;
+            document.getElementById('categoryTitle').textContent = `Level ${config.name}`;
+
+            loadProgress();
+            setupLevelLinks(config.gameFile);
+        }
+
+        // Load progress from localStorage
+        function loadProgress() {
+            const progress = JSON.parse(localStorage.getItem('progress')) || {};
+            const categoryProgress = progress[category] || { level: 1, scores: [0, 0, 0], stars: [0, 0, 0] };
+
+            let totalScore = 0;
+            let totalStars = 0;
+            let completed = 0;
+
+            // Update each level
+            for (let i = 0; i < 3; i++) {
+                const levelNum = i + 1;
+                const score = categoryProgress.scores[i] || 0;
+                const stars = categoryProgress.stars[i] || 0;
+
+                // Update score display
+                document.getElementById(`score${levelNum}`).textContent = `Skor: ${score}`;
+
+                // Update stars
+                updateStars(levelNum, stars);
+
+                // Lock/unlock levels
+                if (levelNum > categoryProgress.level) {
+                    lockLevel(levelNum);
+                }
+
+                totalScore += score;
+                totalStars += stars;
+                if (stars > 0) completed++;
+            }
+
+            // Update summary
+            document.getElementById('totalScore').textContent = totalScore;
+            document.getElementById('completedLevels').textContent = `${completed}/3`;
+            document.getElementById('totalStars').textContent = `${totalStars}/9`;
+        }
+
+        // Update stars display
+        function updateStars(level, count) {
+            const starsContainer = document.getElementById(`stars${level}`);
+            const stars = starsContainer.querySelectorAll('.star');
+            stars.forEach((star, index) => {
+                if (index < count) {
+                    star.classList.remove('empty');
+                } else {
+                    star.classList.add('empty');
+                }
+            });
+        }
+
+        // Lock a level
+        function lockLevel(levelNum) {
+            const levelCard = document.getElementById(`level${levelNum}`);
+            levelCard.classList.add('locked');
+            levelCard.querySelector('.play-icon').innerHTML = '<i class="fas fa-lock"></i>';
+            levelCard.style.pointerEvents = 'none';
+        }
+
+        // Setup level links
+        function setupLevelLinks(gameFile) {
+            document.querySelectorAll('.level-card').forEach(card => {
+                if (!card.classList.contains('locked')) {
+                    const level = card.getAttribute('data-level');
+                    card.href = `${gameFile}?category=${category}&level=${level}`;
+
+                    card.addEventListener('click', function (e) {
+                        e.preventDefault();
+                        localStorage.setItem('selectedCategory', category);
+                        localStorage.setItem('selectedLevel', level);
+                        window.location.href = this.href;
+                    });
+                }
+            });
+        }
+
+        // Initialize on load
+        window.addEventListener('load', initializePage);
+
+        // Keyboard navigation
+        document.addEventListener('keydown', function (e) {
+            if (e.key === '1') {
+                document.getElementById('level1').click();
+            } else if (e.key === '2') {
+                document.getElementById('level2').click();
+            } else if (e.key === '3') {
+                document.getElementById('level3').click();
+            } else if (e.key === 'Escape') {
+                window.location.href = 'category-selection.html';
+            }
+        });
+    </script>
+</body>
+
+</html>

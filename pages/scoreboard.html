@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Papan Skor - Word Quest</title>
+
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Google Fonts - Poppins -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            overflow-x: hidden;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem 1rem;
+        }
+
+        /* Animated Background Stars */
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .star {
+            position: absolute;
+            width: 3px;
+            height: 3px;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle 3s ease-in-out infinite;
+        }
+
+        @keyframes twinkle {
+
+            0%,
+            100% {
+                opacity: 0.3;
+                transform: scale(1);
+            }
+
+            50% {
+                opacity: 1;
+                transform: scale(1.5);
+            }
+        }
+
+        .main-container {
+            position: relative;
+            z-index: 10;
+            max-width: 800px;
+            width: 100%;
+            animation: fadeInScale 0.8s ease-out;
+        }
+
+        /* Header Section */
+        .header-section {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .page-title {
+            font-size: 3rem;
+            font-weight: 900;
+            color: white;
+            text-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+            margin-bottom: 0.5rem;
+        }
+
+        /* Scoreboard Card */
+        .scoreboard-card {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(20px);
+            border-radius: 25px;
+            padding: 2rem;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .category-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            background: rgba(255, 255, 255, 0.2);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border-radius: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .tab-btn.active {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            border-color: transparent;
+            box-shadow: 0 5px 15px rgba(245, 87, 108, 0.4);
+        }
+
+        .tab-btn:hover:not(.active) {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
+        }
+
+        .score-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .score-item {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s ease;
+        }
+
+        .score-item:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateX(5px);
+        }
+
+        .rank-badge {
+            width: 40px;
+            height: 40px;
+            background: white;
+            color: #667eea;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: 800;
+            font-size: 1.2rem;
+            margin-right: 1rem;
+        }
+
+        .rank-1 {
+            background: #FFD700;
+            color: white;
+            box-shadow: 0 0 15px rgba(255, 215, 0, 0.5);
+        }
+
+        .rank-2 {
+            background: #C0C0C0;
+            color: white;
+        }
+
+        .rank-3 {
+            background: #CD7F32;
+            color: white;
+        }
+
+        .player-info {
+            flex-grow: 1;
+        }
+
+        .level-name {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: white;
+        }
+
+        .score-details {
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .score-points {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: #FFD700;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .empty-state {
+            text-align: center;
+            color: rgba(255, 255, 255, 0.6);
+            padding: 2rem;
+            font-style: italic;
+        }
+
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 0.8rem 1.5rem;
+            border-radius: 15px;
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            margin-top: 2rem;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .back-btn:hover {
+            background: white;
+            color: #667eea;
+            transform: translateY(-3px);
+        }
+
+        /* Animations */
+        @keyframes fadeInScale {
+            from {
+                opacity: 0;
+                transform: scale(0.9);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        /* Mute Button Style */
+        #muteBtn {
+            position: fixed;
+            top: 2rem;
+            right: 2rem;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.2);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            color: white;
+            cursor: pointer;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        #muteBtn:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: scale(1.1);
+        }
+        /* ============================================
+           RESPONSIVE - ANAK-ANAK SEMUA PERANGKAT
+           ============================================ */
+
+        @media (max-width: 768px) {
+            .main-container { padding: 1rem; }
+            .header-section { margin-bottom: 1.5rem; }
+            .page-title { font-size: 1.8rem; }
+            .category-tabs { gap: 0.5rem; }
+            .tab-btn { padding: 0.55rem 1rem; font-size: 0.9rem; }
+            #muteBtn { top: 1rem; right: 1rem; width: 50px; height: 50px; }
+        }
+
+        @media (max-width: 480px) {
+            body { padding: 0.75rem; }
+            .main-container { padding: 0.75rem; }
+            .page-title { font-size: 1.5rem; }
+            .scoreboard-card { padding: 1.25rem; border-radius: 20px; }
+            .category-tabs { flex-direction: row; gap: 0.4rem; }
+            .tab-btn { padding: 0.5rem 0.8rem; font-size: 0.82rem; border-radius: 12px; flex: 1; text-align: center; }
+            .score-item { padding: 0.75rem; border-radius: 12px; gap: 0.5rem; }
+            .rank-badge { width: 35px; height: 35px; font-size: 1rem; margin-right: 0.5rem; }
+            .player-name { font-size: 0.95rem; }
+            .player-score { font-size: 1.3rem; }
+            .back-btn { padding: 0.65rem 1.25rem; margin-top: 1.25rem; font-size: 0.9rem; }
+            #muteBtn { top: 0.5rem; right: 0.5rem; width: 44px; height: 44px; }
+            #muteBtn i { font-size: 1.2rem !important; }
+        }
+
+        @media (max-width: 360px) {
+            .tab-btn { font-size: 0.78rem; padding: 0.45rem 0.6rem; }
+            .rank-badge { width: 30px; height: 30px; font-size: 0.9rem; }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Animated Stars Background -->
+    <div class="stars" id="stars"></div>
+
+    <!-- Mute Button -->
+    <button id="muteBtn">
+        <i class="fas fa-volume-up" id="muteIcon" style="font-size: 1.5rem;"></i>
+    </button>
+
+    <div class="main-container">
+        <div class="header-section">
+            <h1 class="page-title"><i class="fas fa-trophy"></i> Papan Skor</h1>
+            <p style="color: rgba(255,255,255,0.8);">Lihat pencapaian terbaikmu di setiap kategori!</p>
+        </div>
+
+        <div class="scoreboard-card">
+            <!-- Category Tabs -->
+            <div class="category-tabs">
+                <button class="tab-btn active" onclick="showCategory('countries', event)">Negara</button>
+                <button class="tab-btn" onclick="showCategory('animals', event)">Hewan</button>
+                <button class="tab-btn" onclick="showCategory('objects', event)">Benda</button>
+            </div>
+
+            <!-- Score List -->
+            <div id="scoreContent">
+                <!-- Content will be generated by JS -->
+            </div>
+        </div>
+
+        <div style="text-align: center;">
+            <a href="splash3.html" class="back-btn">
+                <i class="fas fa-arrow-left"></i> Kembali ke Menu
+            </a>
+        </div>
+    </div>
+
+    <!-- Bootstrap 5 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        // ==================== WEB AUDIO API MUSIC ====================
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        const audioContext = new AudioContext();
+        let isMuted = false;
+        let masterGain = null;
+        let musicInterval = null;
+
+        // Play gentle background music
+        function playScoreMusic() {
+            if (isMuted) return;
+
+            // Simple, calm melody for scoreboard
+            const melody = [
+                { freq: 523.25, time: 0, duration: 0.5 },    // C5
+                { freq: 659.25, time: 0.5, duration: 0.5 },  // E5
+                { freq: 783.99, time: 1.0, duration: 0.5 },  // G5
+                { freq: 1046.50, time: 1.5, duration: 1.0 }, // C6
+                { freq: 783.99, time: 2.5, duration: 0.5 },  // G5
+                { freq: 659.25, time: 3.0, duration: 0.5 },  // E5
+                { freq: 523.25, time: 3.5, duration: 1.0 }   // C5
+            ];
+
+            // Create master gain
+            if (!masterGain) {
+                masterGain = audioContext.createGain();
+                masterGain.connect(audioContext.destination);
+
+                // Get volume from settings
+                const settings = JSON.parse(localStorage.getItem('gameSettings')) || { musicVolume: 50 };
+                const musicVolume = (settings.musicVolume / 100) * 0.3; // Base volume 0.3
+
+                masterGain.gain.value = musicVolume;
+            }
+
+            melody.forEach(note => {
+                const oscillator = audioContext.createOscillator();
+                const gainNode = audioContext.createGain();
+
+                oscillator.connect(gainNode);
+                gainNode.connect(masterGain);
+
+                oscillator.frequency.value = note.freq;
+                oscillator.type = 'sine';
+
+                const startTime = audioContext.currentTime + note.time;
+                gainNode.gain.setValueAtTime(0.2, startTime);
+                gainNode.gain.exponentialRampToValueAtTime(0.01, startTime + note.duration);
+
+                oscillator.start(startTime);
+                oscillator.stop(startTime + note.duration);
+            });
+        }
+
+        function startMusicLoop() {
+            if (musicInterval) return;
+            playScoreMusic();
+            musicInterval = setInterval(() => {
+                if (!isMuted) playScoreMusic();
+            }, 8000); // Loop every 8 seconds
+        }
+
+        function toggleMute() {
+            isMuted = !isMuted;
+            const muteIcon = document.getElementById('muteIcon');
+            const muteBtn = document.getElementById('muteBtn');
+
+            if (isMuted) {
+                muteIcon.className = 'fas fa-volume-mute';
+                muteBtn.style.background = 'rgba(255,99,71,0.3)';
+                if (masterGain) masterGain.gain.value = 0;
+            } else {
+                muteIcon.className = 'fas fa-volume-up';
+                muteBtn.style.background = 'rgba(255,255,255,0.2)';
+                if (masterGain) masterGain.gain.value = 0.15;
+            }
+        }
+
+        document.getElementById('muteBtn').addEventListener('click', toggleMute);
+
+        // ==================== SCOREBOARD LOGIC ====================
+
+        // Generate stars background
+        function generateStars() {
+            const starsContainer = document.getElementById('stars');
+            for (let i = 0; i < 50; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 100 + '%';
+                star.style.animationDelay = Math.random() * 3 + 's';
+                starsContainer.appendChild(star);
+            }
+        }
+
+        // Show Scores for Category
+        function showCategory(category, event) {
+            // Update tabs
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            if (event && event.target) {
+                event.target.classList.add('active');
+            } else {
+                const tabIndexMap = { 'countries': 0, 'animals': 1, 'objects': 2 };
+                const idx = tabIndexMap[category];
+                const btns = document.querySelectorAll('.tab-btn');
+                if (btns[idx]) {
+                    btns[idx].classList.add('active');
+                }
+            }
+
+            // Get data
+            const progress = JSON.parse(localStorage.getItem('progress')) || {};
+            const data = progress[category] || { level: 1, scores: [0, 0, 0], stars: [0, 0, 0] };
+
+            const container = document.getElementById('scoreContent');
+            container.innerHTML = '';
+
+            let hasData = false;
+            const levels = ['Mudah', 'Sedang', 'Sulit'];
+
+            // Create list
+            const ul = document.createElement('ul');
+            ul.className = 'score-list';
+
+            for (let i = 0; i < 3; i++) {
+                if (data.scores[i] > 0) {
+                    hasData = true;
+                    const li = document.createElement('li');
+                    li.className = 'score-item';
+
+                    const starsHtml = '⭐'.repeat(data.stars[i]);
+
+                    li.innerHTML = `
+                        <div class="rank-badge rank-${i + 1}">${i + 1}</div>
+                        <div class="player-info">
+                            <div class="level-name">Level ${i + 1} - ${levels[i]}</div>
+                            <div class="score-details">${starsHtml} (${data.stars[i]}/3 Bintang)</div>
+                        </div>
+                        <div class="score-points">${data.scores[i]}</div>
+                    `;
+                    ul.appendChild(li);
+                }
+            }
+
+            if (!hasData) {
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <i class="fas fa-clipboard-list" style="font-size: 3rem; margin-bottom: 1rem; opacity: 0.5;"></i>
+                        <p>Belum ada skor untuk kategori ini.<br>Ayo mainkan game-nya!</p>
+                    </div>
+                `;
+            } else {
+                container.appendChild(ul);
+            }
+
+            // Play click sound
+            playClickSound();
+        }
+
+        function playClickSound() {
+            if (isMuted) return;
+
+            // Get SFX volume
+            const settings = JSON.parse(localStorage.getItem('gameSettings')) || { sfxVolume: 80 };
+            const sfxVolume = (settings.sfxVolume / 100) * 0.3; // Base volume 0.3
+
+            const osc = audioContext.createOscillator();
+            const gain = audioContext.createGain();
+            osc.connect(gain);
+            gain.connect(audioContext.destination);
+            osc.frequency.value = 800;
+
+            gain.gain.setValueAtTime(sfxVolume, audioContext.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.1);
+            osc.start();
+            osc.stop(audioContext.currentTime + 0.1);
+        }
+
+        // Initialize
+        window.addEventListener('load', function () {
+            generateStars();
+            showCategory('countries'); // Show default
+
+            // Start music
+            audioContext.resume().then(() => {
+                startMusicLoop();
+            });
+        });
+    </script>
+</body>
+
+</html>

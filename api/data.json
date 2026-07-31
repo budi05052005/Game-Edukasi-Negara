@@ -1,0 +1,110 @@
+{
+    "countries": [
+        {
+            "id": 1,
+            "name": "JAPAN",
+            "indonesian": "Jepang",
+            "level": 1,
+            "hints": [
+                "Negara matahari terbit",
+                "Terkenal dengan anime dan manga"
+            ],
+            "image": "assets/images/countries/japan.jpg",
+            "flag": "assets/flags/japan.png"
+        },
+        {
+            "id": 11,
+            "name": "THAILAND",
+            "indonesian": "Thailand",
+            "level": 2,
+            "hints": [
+                "Negeri Gajah Putih",
+                "Bangkok adalah ibukotanya"
+            ],
+            "image": "assets/images/countries/thailand.jpg",
+            "flag": "assets/flags/thailand.png"
+        },
+        {
+            "id": 21,
+            "name": "INDONESIA",
+            "indonesian": "Indonesia",
+            "level": 3,
+            "hints": [
+                "Negara kepulauan terbesar",
+                "Jakarta adalah ibukotanya"
+            ],
+            "image": "assets/images/countries/indonesia.jpg",
+            "flag": "assets/flags/indonesia.png"
+        }
+    ],
+    "animals": [
+        {
+            "id": 1,
+            "name": "CAT",
+            "indonesian": "Kucing",
+            "level": 1,
+            "hints": [
+                "Hewan peliharaan",
+                "Suka mengeong"
+            ],
+            "image": "assets/images/animals/cat.jpg"
+        },
+        {
+            "id": 11,
+            "name": "ELEPHANT",
+            "indonesian": "Gajah",
+            "level": 2,
+            "hints": [
+                "Hewan darat terbesar",
+                "Punya belalai"
+            ],
+            "image": "assets/images/animals/elephant.jpg"
+        },
+        {
+            "id": 21,
+            "name": "CROCODILE",
+            "indonesian": "Buaya",
+            "level": 3,
+            "hints": [
+                "Reptil buas di sungai",
+                "Kulitnya keras"
+            ],
+            "image": "assets/images/animals/crocodile.jpg"
+        }
+    ],
+    "objects": [
+        {
+            "id": 1,
+            "name": "BOOK",
+            "indonesian": "Buku",
+            "level": 1,
+            "hints": [
+                "Untuk membaca",
+                "Punya banyak halaman"
+            ],
+            "image": "assets/images/objects/book.jpg"
+        },
+        {
+            "id": 11,
+            "name": "PENTAGON",
+            "indonesian": "Pentagon",
+            "level": 2,
+            "hints": [
+                "Bentuk segi lima",
+                "Juga nama gedung"
+            ],
+            "image": "assets/images/objects/pentagon.jpg"
+        },
+        {
+            "id": 21,
+            "name": "COMPUTER",
+            "indonesian": "Komputer",
+            "level": 3,
+            "hints": [
+                "Alat elektronik canggih",
+                "Untuk bekerja dan internet"
+            ],
+            "image": "assets/images/objects/computer.jpg"
+        }
+    ]
+}
