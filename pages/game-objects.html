@@ -204,13 +204,13 @@
         }
 
         .color-block {
-            width: 70px;
-            height: 70px;
+            width: clamp(48px, 12vw, 70px);
+            height: clamp(48px, 12vw, 70px);
             border-radius: 15px;
             display: flex;
             justify-content: center;
             align-items: center;
-            font-size: 2rem;
+            font-size: clamp(1.3rem, 4vw, 2rem);
             font-weight: 900;
             color: white;
             cursor: pointer;
@@ -273,15 +273,15 @@
         }
 
         .answer-box {
-            width: 60px;
-            height: 70px;
+            width: clamp(40px, 10vw, 60px);
+            height: clamp(50px, 12vw, 70px);
             background: rgba(255, 255, 255, 0.3);
             border: 3px dashed rgba(255, 255, 255, 0.5);
             border-radius: 12px;
             display: flex;
             justify-content: center;
             align-items: center;
-            font-size: 2rem;
+            font-size: clamp(1.2rem, 4vw, 2rem);
             font-weight: 900;
             color: white;
             position: relative;
@@ -651,6 +651,14 @@
            HP (360px+), Tablet (768px+), Desktop (1024px+)
            ============================================ */
 
+        /* Desktop large (1200px+) */
+        @media (min-width: 1200px) {
+            .game-container { max-width: 1100px; }
+            .color-block { width: 75px; height: 75px; font-size: 2.2rem; }
+            .answer-box { width: 65px; height: 75px; font-size: 2.2rem; }
+        }
+
+        /* Tablet & besar */
         @media (max-width: 992px) {
             .game-container { max-width: 100%; }
         }

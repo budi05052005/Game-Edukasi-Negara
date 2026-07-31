@@ -30,12 +30,15 @@
 
         body {
             font-family: 'Poppins', sans-serif;
-            overflow: hidden;
+            overflow-x: hidden;
             background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            height: 100vh;
+            min-height: 100vh;
+            min-height: 100dvh;
             display: flex;
+            flex-direction: column;
             justify-content: center;
             align-items: center;
+            padding: 1rem;
         }
 
         .splash-container {
@@ -49,8 +52,8 @@
         }
 
         .logo-circle {
-            width: 200px;
-            height: 200px;
+            width: clamp(130px, 25vw, 200px);
+            height: clamp(130px, 25vw, 200px);
             margin: 0 auto;
             background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
             border-radius: 50%;
@@ -75,14 +78,14 @@
         }
 
         .logo-icon {
-            font-size: 5rem;
+            font-size: clamp(3rem, 10vw, 5rem);
             color: white;
             z-index: 1;
             animation: bounce 2s ease-in-out infinite;
         }
 
         .app-title {
-            font-size: 3rem;
+            font-size: clamp(1.6rem, 6vw, 3rem);
             font-weight: 800;
             color: white;
             margin-bottom: 1rem;
@@ -91,10 +94,11 @@
         }
 
         .app-subtitle {
-            font-size: 1.2rem;
+            font-size: clamp(0.85rem, 3vw, 1.2rem);
             font-weight: 400;
             color: rgba(255, 255, 255, 0.9);
             margin-bottom: 2rem;
+            padding: 0 1rem;
             animation: slideInUp 1s ease-out 0.5s backwards;
         }
 
@@ -111,7 +115,7 @@
         }
 
         .loading-bar {
-            width: 300px;
+            width: min(300px, 80vw);
             height: 6px;
             background: rgba(255, 255, 255, 0.3);
             border-radius: 10px;
@@ -298,29 +302,16 @@
             }
         }
 
-        /* Responsive */
+        /* Responsive - Desktop large (1200px+) */
+        @media (min-width: 1200px) {
+            .app-title { font-size: 3.5rem; }
+            .app-subtitle { font-size: 1.3rem; }
+            .logo-circle { width: 220px; height: 220px; }
+            .logo-icon { font-size: 6rem; }
+        }
+
+        /* Tablet */
         @media (max-width: 768px) {
-            .app-title {
-                font-size: 2rem;
-            }
-
-            .app-subtitle {
-                font-size: 1rem;
-            }
-
-            .logo-circle {
-                width: 150px;
-                height: 150px;
-            }
-
-            .logo-icon {
-                font-size: 3.5rem;
-            }
-
-            .loading-bar {
-                width: 250px;
-            }
-
             .skip-button {
                 bottom: 1rem;
                 right: 1rem;
@@ -329,19 +320,10 @@
             }
         }
 
-        @media (max-width: 480px) {
-            .app-title {
-                font-size: 1.5rem;
-            }
-
-            .app-subtitle {
-                font-size: 0.9rem;
-                padding: 0 1rem;
-            }
-
-            .loading-bar {
-                width: 200px;
-            }
+        /* Mobile small */
+        @media (max-width: 360px) {
+            body { padding: 0.5rem; }
+            .loading-container { margin-top: 1.5rem; }
         }
     </style>
 </head>
@@ -397,114 +379,103 @@
             });
         }
 
+        // ==================== GLOBAL MUTE STATE ====================
+        // Mute state is persisted in localStorage so all pages share it
+        let isMuted = localStorage.getItem('isMuted') === 'true';
+
         // ==================== WEB AUDIO API MUSIC ====================
         const AudioContext = window.AudioContext || window.webkitAudioContext;
         const audioContext = new AudioContext();
-        let isMuted = false;
         let masterGain = null;
 
-        // Play cheerful melody
+        // Update mute button icon based on current state
+        function updateMuteIcon() {
+            const muteIcon = document.getElementById('muteIcon');
+            muteIcon.className = isMuted ? 'fas fa-volume-mute' : 'fas fa-volume-up';
+        }
+
+        // Play cheerful melody (only on this splash page)
         function playBackgroundMelody() {
             if (isMuted) return;
 
-            // Happy melody notes: C-E-G-C-E-G-A-G-F-E-D-C (C Major Scale)
             const melody = [
-                { freq: 523.25, time: 0, duration: 0.3 },     // C5
-                { freq: 659.25, time: 0.3, duration: 0.3 },   // E5
-                { freq: 783.99, time: 0.6, duration: 0.3 },   // G5
-                { freq: 523.25, time: 0.9, duration: 0.3 },   // C5
-                { freq: 659.25, time: 1.2, duration: 0.3 },   // E5
-                { freq: 783.99, time: 1.5, duration: 0.3 },   // G5
-                { freq: 880.00, time: 1.8, duration: 0.4 },   // A5
-                { freq: 783.99, time: 2.2, duration: 0.3 },   // G5
-                { freq: 698.46, time: 2.5, duration: 0.3 },   // F5
-                { freq: 659.25, time: 2.8, duration: 0.3 },   // E5
-                { freq: 587.33, time: 3.1, duration: 0.3 },   // D5
-                { freq: 523.25, time: 3.4, duration: 0.6 }    // C5 (ending)
+                { freq: 523.25, time: 0, duration: 0.3 },
+                { freq: 659.25, time: 0.3, duration: 0.3 },
+                { freq: 783.99, time: 0.6, duration: 0.3 },
+                { freq: 523.25, time: 0.9, duration: 0.3 },
+                { freq: 659.25, time: 1.2, duration: 0.3 },
+                { freq: 783.99, time: 1.5, duration: 0.3 },
+                { freq: 880.00, time: 1.8, duration: 0.4 },
+                { freq: 783.99, time: 2.2, duration: 0.3 },
+                { freq: 698.46, time: 2.5, duration: 0.3 },
+                { freq: 659.25, time: 2.8, duration: 0.3 },
+                { freq: 587.33, time: 3.1, duration: 0.3 },
+                { freq: 523.25, time: 3.4, duration: 0.6 }
             ];
 
-            // Create master gain for volume control
             masterGain = audioContext.createGain();
             masterGain.connect(audioContext.destination);
 
-            // Get volume from settings or default to 50%
             const settings = JSON.parse(localStorage.getItem('gameSettings')) || { musicVolume: 50 };
-            const musicVolume = (settings.musicVolume / 100) * 0.4; // Base volume 0.4
+            masterGain.gain.value = (settings.musicVolume / 100) * 0.4;
 
-            masterGain.gain.value = musicVolume;
-
-            // Play each note
             melody.forEach(note => {
                 const oscillator = audioContext.createOscillator();
                 const gainNode = audioContext.createGain();
-
                 oscillator.connect(gainNode);
                 gainNode.connect(masterGain);
-
                 oscillator.frequency.value = note.freq;
-                oscillator.type = 'sine'; // Soft sine wave sound
-
+                oscillator.type = 'sine';
                 const startTime = audioContext.currentTime + note.time;
                 gainNode.gain.setValueAtTime(0.3, startTime);
                 gainNode.gain.exponentialRampToValueAtTime(0.01, startTime + note.duration);
-
                 oscillator.start(startTime);
                 oscillator.stop(startTime + note.duration);
             });
 
-            // Add bass accompaniment for richness
             const bassNotes = [
-                { freq: 130.81, time: 0, duration: 0.6 },     // C3
-                { freq: 164.81, time: 0.6, duration: 0.6 },   // E3
-                { freq: 196.00, time: 1.2, duration: 0.6 },   // G3
-                { freq: 220.00, time: 1.8, duration: 0.6 },   // A3
-                { freq: 196.00, time: 2.4, duration: 0.6 },   // G3
-                { freq: 130.81, time: 3.0, duration: 1.0 }    // C3
+                { freq: 130.81, time: 0, duration: 0.6 },
+                { freq: 164.81, time: 0.6, duration: 0.6 },
+                { freq: 196.00, time: 1.2, duration: 0.6 },
+                { freq: 220.00, time: 1.8, duration: 0.6 },
+                { freq: 196.00, time: 2.4, duration: 0.6 },
+                { freq: 130.81, time: 3.0, duration: 1.0 }
             ];
 
             bassNotes.forEach(note => {
                 const oscillator = audioContext.createOscillator();
                 const gainNode = audioContext.createGain();
-
                 oscillator.connect(gainNode);
                 gainNode.connect(masterGain);
-
                 oscillator.frequency.value = note.freq;
-                oscillator.type = 'triangle'; // Warm bass sound
-
+                oscillator.type = 'triangle';
                 const startTime = audioContext.currentTime + note.time;
                 gainNode.gain.setValueAtTime(0.15, startTime);
                 gainNode.gain.exponentialRampToValueAtTime(0.01, startTime + note.duration);
-
                 oscillator.start(startTime);
                 oscillator.stop(startTime + note.duration);
             });
         }
 
-        // Toggle mute
+        // Toggle mute and save to localStorage
         function toggleMute() {
             isMuted = !isMuted;
-            const muteIcon = document.getElementById('muteIcon');
-
-            if (isMuted) {
-                muteIcon.className = 'fas fa-volume-mute';
-                if (masterGain) {
-                    masterGain.gain.value = 0;
-                }
-            } else {
-                muteIcon.className = 'fas fa-volume-up';
-                if (masterGain) {
-                    masterGain.gain.value = 0.2;
-                }
+            localStorage.setItem('isMuted', isMuted);
+            updateMuteIcon();
+            if (masterGain) {
+                masterGain.gain.value = isMuted ? 0 : 0.2;
             }
         }
 
         // Initialize
         window.addEventListener('load', function () {
-            // Resume audio context (required by browsers)
-            audioContext.resume().then(() => {
-                playBackgroundMelody();
-            });
+            updateMuteIcon();
+            // Only play music if not muted
+            if (!isMuted) {
+                audioContext.resume().then(() => {
+                    playBackgroundMelody();
+                });
+            }
         });
 
         // Mute button functionality
