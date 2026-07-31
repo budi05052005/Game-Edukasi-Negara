@@ -1389,8 +1389,19 @@
         const AudioContext = window.AudioContext || window.webkitAudioContext;
         const audioContext = new AudioContext();
 
+        // Helper to get SFX volume factor
+        function getSFXVolume() {
+            let isMuted = localStorage.getItem('isMuted') === 'true';
+            if (isMuted) return 0;
+            const settings = JSON.parse(localStorage.getItem('gameSettings')) || { sfxVolume: 80 };
+            return settings.sfxVolume / 100;
+        }
+
         // Play Click Sound
         function playClickSound() {
+            const volFactor = getSFXVolume();
+            if (volFactor === 0) return;
+
             const oscillator = audioContext.createOscillator();
             const gainNode = audioContext.createGain();
 
@@ -1400,7 +1411,7 @@
             oscillator.frequency.value = 800;
             oscillator.type = 'sine';
 
-            gainNode.gain.setValueAtTime(0.3, audioContext.currentTime);
+            gainNode.gain.setValueAtTime(0.3 * volFactor, audioContext.currentTime);
             gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.1);
 
             oscillator.start(audioContext.currentTime);
@@ -1409,6 +1420,9 @@
 
         // Play Correct Sound
         function playCorrectSound() {
+            const volFactor = getSFXVolume();
+            if (volFactor === 0) return;
+
             // Happy ascending melody
             const notes = [523.25, 659.25, 783.99]; // C5, E5, G5
             notes.forEach((freq, index) => {
@@ -1422,7 +1436,7 @@
                 oscillator.type = 'sine';
 
                 const startTime = audioContext.currentTime + (index * 0.1);
-                gainNode.gain.setValueAtTime(0.3, startTime);
+                gainNode.gain.setValueAtTime(0.3 * volFactor, startTime);
                 gainNode.gain.exponentialRampToValueAtTime(0.01, startTime + 0.3);
 
                 oscillator.start(startTime);
@@ -1432,6 +1446,9 @@
 
         // Play Wrong Sound
         function playWrongSound() {
+            const volFactor = getSFXVolume();
+            if (volFactor === 0) return;
+
             // Descending buzz
             const oscillator = audioContext.createOscillator();
             const gainNode = audioContext.createGain();
@@ -1443,7 +1460,7 @@
             oscillator.frequency.exponentialRampToValueAtTime(200, audioContext.currentTime + 0.3);
             oscillator.type = 'sawtooth';
 
-            gainNode.gain.setValueAtTime(0.3, audioContext.currentTime);
+            gainNode.gain.setValueAtTime(0.3 * volFactor, audioContext.currentTime);
             gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.3);
 
             oscillator.start(audioContext.currentTime);
@@ -1452,6 +1469,9 @@
 
         // Play Hint Sound
         function playHintSound() {
+            const volFactor = getSFXVolume();
+            if (volFactor === 0) return;
+
             const oscillator = audioContext.createOscillator();
             const gainNode = audioContext.createGain();
 
@@ -1461,7 +1481,7 @@
             oscillator.frequency.value = 1000;
             oscillator.type = 'sine';
 
-            gainNode.gain.setValueAtTime(0.2, audioContext.currentTime);
+            gainNode.gain.setValueAtTime(0.2 * volFactor, audioContext.currentTime);
             gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.2);
 
             oscillator.start(audioContext.currentTime);
@@ -1470,6 +1490,9 @@
 
         // Play Victory Sound (Happy Fanfare)
         function playVictorySound() {
+            const volFactor = getSFXVolume();
+            if (volFactor === 0) return;
+
             // Victory fanfare: C-E-G-C (major chord ascension)
             const victoryMelody = [
                 { freq: 523.25, time: 0 },      // C5
@@ -1491,7 +1514,7 @@
                 oscillator.type = 'sine';
 
                 const startTime = audioContext.currentTime + note.time;
-                gainNode.gain.setValueAtTime(0.4, startTime);
+                gainNode.gain.setValueAtTime(0.4 * volFactor, startTime);
                 gainNode.gain.exponentialRampToValueAtTime(0.01, startTime + 0.3);
 
                 oscillator.start(startTime);
@@ -1501,6 +1524,9 @@
 
         // Play Defeat Sound (Sad Descending)
         function playDefeatSound() {
+            const volFactor = getSFXVolume();
+            if (volFactor === 0) return;
+
             // Sad descending melody: G-E-C
             const defeatMelody = [
                 { freq: 783.99, time: 0 },     // G5
@@ -1519,12 +1545,7 @@
                 oscillator.type = 'triangle';
 
                 const startTime = audioContext.currentTime + note.time;
-
-                // Get SFX volume
-                const settings = JSON.parse(localStorage.getItem('gameSettings')) || { sfxVolume: 80 };
-                const sfxVolume = (settings.sfxVolume / 100) * 0.3; // Base volume 0.3
-
-                gainNode.gain.setValueAtTime(sfxVolume, startTime);
+                gainNode.gain.setValueAtTime(0.3 * volFactor, startTime);
                 gainNode.gain.exponentialRampToValueAtTime(0.01, startTime + 0.4);
 
                 oscillator.start(startTime);
@@ -1535,8 +1556,10 @@
         // Voice Narration using Web Speech API
         function speakNarration(text) {
             // Check settings
-            const settings = JSON.parse(localStorage.getItem('gameSettings')) || { narration: true };
+            const settings = JSON.parse(localStorage.getItem('gameSettings')) || { narration: true, sfxVolume: 80 };
             if (!settings.narration) return;
+            let isMuted = localStorage.getItem('isMuted') === 'true';
+            if (isMuted) return;
 
             // Check if Speech Synthesis is supported
             if ('speechSynthesis' in window) {
@@ -1544,7 +1567,7 @@
                 utterance.lang = 'id-ID'; // Indonesian language
                 utterance.rate = 0.9; // Slightly slower for clarity
                 utterance.pitch = 1.1; // Slightly higher pitch
-                utterance.volume = 1.0; // Full volume
+                utterance.volume = settings.sfxVolume / 100; // Dynamically follow SFX volume setting
 
                 window.speechSynthesis.speak(utterance);
             }
