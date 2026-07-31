@@ -1393,6 +1393,12 @@
         function getSFXVolume() {
             let isMuted = localStorage.getItem('isMuted') === 'true';
             if (isMuted) return 0;
+
+            // Auto-resume AudioContext if suspended by browser security policy
+            if (audioContext && audioContext.state === 'suspended') {
+                audioContext.resume();
+            }
+
             const settings = JSON.parse(localStorage.getItem('gameSettings')) || { sfxVolume: 80 };
             return settings.sfxVolume / 100;
         }
